@@ -17,7 +17,7 @@
 <title>Pickle Timer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=IBM+Plex+Mono:wght@600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
   :root{
@@ -51,7 +51,7 @@
   .jar-tabs{order:1;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
   .jar-tab{border:2px solid var(--line);background:#fff;color:var(--navy2);font-weight:900;border-radius:999px;padding:8px 16px;min-height:44px}
   .jar-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
-  .jar-wrap{order:2;position:relative;width:100%;max-width:380px;margin:30px auto 0}
+  .jar-wrap{order:2;position:relative;width:100%;max-width:404px;margin:14px auto 0}
   .glow{position:absolute;inset:12% 4% 6%;border-radius:50%;background:radial-gradient(closest-side,rgba(160,220,90,.55),rgba(160,220,90,0) 72%);
     filter:blur(6px);animation:pulse 3.6s ease-in-out infinite}
   @keyframes pulse{0%,100%{transform:scale(.96);opacity:.75}50%{transform:scale(1.05);opacity:1}}
@@ -128,6 +128,7 @@
   svg.jar.done-yes #fridgeBadge,svg.jar.done-notyet #waitBadge{transform:scale(1) rotate(-4deg)}
   .taste-action{order:4;position:relative;z-index:2;margin-top:4px;text-align:center}
   .jar-caption{margin:0 auto 10px;max-width:360px;min-height:1.5em;font-weight:900;color:var(--navy2);font-size:1.02rem;line-height:1.35;text-align:center}
+  .jar-caption:empty{display:none}
   .jar-caption .line{display:block}
   .jar-caption b{color:var(--green-d)}
   .open-jar-btn{width:100%;border:none;border-radius:18px;padding:15px 18px;font-family:"Baloo 2",cursive;
@@ -167,6 +168,88 @@
     border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:900;font-size:.92rem;
     border-radius:999px;padding:5px 16px;box-shadow:0 6px 14px rgba(23,54,93,.16)}
   .back-today.show{display:block}
+
+  /* ---------- Sour Meter: fancy round dial, wide short strip ----------
+     Full width of the jar card, short height: a big round dial with
+     needle on the left, stage + estimated pH on one line, coral LED
+     bar under them, white-silver slider below. The dial is expanded
+     inside the same strip — tighter padding around it keeps the
+     whole box the same size. The jar stays the hero. One control. */
+  .preview.lab{width:100%;max-width:none;border-radius:18px;padding:6px 10px 3px;
+    border:2px solid #0f766e;
+    background:linear-gradient(180deg,rgba(240,253,250,.97),rgba(204,242,232,.95));
+    box-shadow:0 12px 26px rgba(23,54,93,.20),inset 0 1px 0 #fff}
+  .preview.lab>summary{font-family:"IBM Plex Mono",monospace;letter-spacing:.14em;font-size:.8rem}
+  .sour-title{display:flex;align-items:center;gap:8px;color:var(--navy)}
+  .sour-title .led{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#ff4a2d;
+    box-shadow:0 0 0 3px rgba(255,74,45,.22);
+    animation:ledPulse 2.2s ease-in-out infinite}
+  @keyframes ledPulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .preview.lab>summary output{background:#bfeee3;color:var(--navy);border:1.5px solid #0f766e;border-radius:999px;
+    padding:3px 12px;letter-spacing:.06em;box-shadow:inset 0 1px 0 #fff}
+  .sour-lab{direction:ltr;margin-top:2px}
+  .sour-readout{position:relative;display:flex;align-items:center;gap:10px;overflow:hidden;
+    background:
+      linear-gradient(rgba(255,255,255,.20) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.20) 1px,transparent 1px),
+      linear-gradient(180deg,#d9f5ec 0%,#8fd8c7 55%,#3aa99a 100%);
+    background-size:14px 14px,14px 14px,100% 100%;
+    border:1.5px solid #0f766e;border-radius:14px;padding:2px 10px 2px 5px;
+    box-shadow:inset 0 1px 0 #fff,inset 0 0 0 3px rgba(255,255,255,.55),
+      0 6px 16px rgba(23,54,93,.16)}
+  .sour-readout::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+    background:linear-gradient(180deg,rgba(255,255,255,.55),transparent 42%)}
+  .sour-dial{position:relative;z-index:1;flex:0 0 82px;width:82px;height:82px;display:block;
+    filter:drop-shadow(0 4px 7px rgba(23,54,93,.28))}
+  #sourNeedle{transform-box:view-box;transform-origin:center;
+    transition:transform .55s cubic-bezier(.3,1.35,.4,1)}
+  .sour-side{position:relative;z-index:1;flex:1 1 auto;min-width:0;display:grid;
+    grid-template-columns:minmax(0,auto) auto;align-items:center;justify-content:space-between;column-gap:8px;row-gap:3px}
+  .sour-stage{font-family:"Baloo 2",cursive;font-size:1.12rem;line-height:1.1;color:var(--navy);min-width:0}
+  /* inset LCD window for the pH reading */
+  .sour-digital{display:flex;align-items:center;gap:6px;color:var(--navy);white-space:nowrap;margin-top:0;
+    width:fit-content;max-width:100%;padding:2px 8px 3px;border-radius:9px;
+    font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.08rem;line-height:1.15;letter-spacing:.02em;
+    background:linear-gradient(180deg,#ffffff,#e6fff8);
+    border:1.5px solid #0f766e;
+    box-shadow:inset 0 2px 5px rgba(23,54,93,.20),0 1px 0 rgba(255,255,255,.8)}
+  .sour-digital small{font-size:.62rem;font-weight:700;letter-spacing:.12em;color:var(--navy);
+    background:#bfeee3;border:1.5px solid #0f766e;border-radius:999px;padding:3px 7px 2px}
+  .sour-segs{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:0;padding:3px;
+    border-radius:8px;background:#1a8a7d;border:1px solid #0f766e;
+    box-shadow:inset 0 2px 5px rgba(6,78,70,.35),0 1px 0 rgba(255,255,255,.8)}
+  .sour-segs span{height:8px;border-radius:3px;background:linear-gradient(180deg,#ffffff,#e6fff8);
+    border:1px solid #5fb8a8;
+    transition:background .35s ease,box-shadow .35s ease}
+  .sour-segs span.on{background:linear-gradient(180deg,#ffb199 0%,#ff5a3c 52%,#e63312 100%);border-color:#9e1b08;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 7px rgba(255,74,45,.65)}
+  .sour-segs span.on.hot{background:linear-gradient(180deg,#ff9a7a 0%,#f43f1e 48%,#c81e08 100%);border-color:#7c1406;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 9px rgba(244,63,30,.8)}
+  .sour-index{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:0;
+    font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:700;line-height:1.2;
+    letter-spacing:.12em;text-transform:uppercase;color:#17365d}
+  .sour-index b{color:#8f1d07;font-size:.88rem;letter-spacing:.04em}
+  .preview.lab input[type=range]{height:30px;accent-color:var(--navy)}
+  .preview.lab input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;
+    background:linear-gradient(180deg,#ffffff,#dbe4ea);
+    border:1.5px solid var(--navy);
+    box-shadow:inset 0 1px 3px rgba(23,54,93,.28),0 1px 0 rgba(255,255,255,.85)}
+  .preview.lab input[type=range]::-moz-range-track{height:8px;border-radius:999px;
+    background:linear-gradient(180deg,#ffffff,#dbe4ea);border:1.5px solid var(--navy)}
+  .preview.lab input[type=range]::-moz-range-progress{height:8px;border-radius:999px;
+    background:linear-gradient(180deg,#eef3f6,#b9c9d4)}
+  .preview.lab input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-9.5px;
+    background:radial-gradient(circle at 35% 30%,#ffffff,#eef3f6 45%,#c3d2dd 78%,#93aebd);
+    border:2.5px solid var(--navy);box-shadow:0 3px 9px rgba(23,54,93,.38),inset 0 1px 2px #fff}
+  .preview.lab input[type=range]::-moz-range-thumb{width:21px;height:21px;
+    background:radial-gradient(circle at 35% 30%,#ffffff,#eef3f6 45%,#c3d2dd 78%,#93aebd);
+    border:2.5px solid var(--navy);box-shadow:0 3px 9px rgba(23,54,93,.38)}
+  .preview.lab p.sour-note{display:block;margin:0 2px 1px;text-align:center;color:var(--navy2);
+    font-weight:800;font-size:.72rem;line-height:1.3}
+  @media(prefers-reduced-motion:reduce){
+    .sour-title .led{animation:none}
+    #sourNeedle{transition:none}
+  }
 
   /* ---------- Right column ---------- */
   .col{display:grid;gap:18px}
@@ -520,14 +603,22 @@
        width with a gentle vertical ease, so the slider pill below
        it, the taste button, and Start still share the first screen —
        nothing hides under the bar at the bottom. */
-    .jar-wrap{order:2;width:min(60vw,234px);max-width:234px;height:min(94vw,368px);margin:0 auto}
-    .jar-wrap svg.jar{transform:scale(1.02,.90);transform-origin:50% 0}
-    /* Slider pill right below the jar, clear gap, not touching it */
-    .preview{order:3;width:min(96%,362px);margin:16px auto 0;padding:6px 14px 4px;border-radius:24px;
-      background:rgba(255,255,255,.90)}
-    .preview>summary{min-height:0;font-size:.96rem}
+    .jar-wrap{order:2;width:min(66vw,258px);max-width:258px;height:min(96vw,376px);margin:0 auto}
+    .jar-wrap svg.jar{transform:scale(1.03,.84);transform-origin:50% 0}
+    /* Sour Meter right below the big jar, clear gap, not touching
+       it — stretched full width as a short strip, with the round
+       dial expanded inside it. Tighter padding around the bigger
+       dial keeps the whole box the same size on the phone. */
+    .preview{order:3;width:100%;margin:8px auto 0;padding:6px 9px 3px;border-radius:18px}
+    .sour-lab{margin-top:5px}
+    .sour-dial{flex-basis:74px;width:74px;height:74px}
+    .sour-readout{gap:7px;padding:4px 8px 4px 4px}
+    .sour-stage{font-size:1.04rem}
+    .sour-digital{font-size:1rem}
+    .preview.lab p.sour-note{font-size:.72rem}
+    .preview>summary{min-height:0;font-size:.78rem}
     .preview>summary span{flex:1}
-    .preview input[type=range]{height:38px}
+    .preview input[type=range]{height:30px}
     .taste-action{order:4;width:100%}
     .jar-caption{margin:4px auto 4px;max-width:100%;min-height:0;font-size:.92rem;line-height:1.3}
     .open-jar-btn{min-height:50px;padding:9px 12px;font-size:1.18rem}
@@ -558,7 +649,9 @@
   }
   @media(max-width:380px){
     h1{font-size:1.3rem}
-    .jar-wrap{width:min(58vw,214px);height:min(91vw,337px)}
+    .jar-wrap{width:min(68vw,254px);height:min(98vw,366px)}
+    .sour-stage{font-size:.98rem}
+    .sour-digital{font-size:.94rem}
     .open-jar-btn{font-size:1.12rem}
   }
 </style>
@@ -763,10 +856,105 @@
         <ul class="taste-history" id="tasteHistory"></ul>
       </div>
 
-      <details class="preview" open>
-        <summary><span id="previewLabel">Slide to see how it changes</span> <output id="previewOut">Day 0</output></summary>
+      <details class="preview lab" id="sourPreview" open>
+        <summary><span class="sour-title"><span class="led" aria-hidden="true"></span><span id="sourTitle">SOUR METER</span></span> <output id="previewOut">Day 0</output></summary>
+        <div class="sour-lab">
+          <div class="sour-readout" id="sourMeter" role="img" aria-label="Sour meter: fresh, estimated pH 6.0">
+            <svg class="sour-dial" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="bezelGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff"/><stop offset="28%" stop-color="#c3d5e0"/>
+                  <stop offset="52%" stop-color="#7e9db1"/><stop offset="74%" stop-color="#e8f2f7"/>
+                  <stop offset="100%" stop-color="#5f8299"/>
+                </linearGradient>
+                <linearGradient id="bezelInner" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f4fafc"/><stop offset="55%" stop-color="#93b2c4"/>
+                  <stop offset="100%" stop-color="#dbe9f0"/>
+                </linearGradient>
+                <radialGradient id="faceGrad" cx="50%" cy="38%" r="72%">
+                  <stop offset="0%" stop-color="#ffffff"/><stop offset="62%" stop-color="#e6fff8"/>
+                  <stop offset="88%" stop-color="#bfeee3"/><stop offset="100%" stop-color="#8fd8c7"/>
+                </radialGradient>
+                <linearGradient id="needleGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#7c1406"/><stop offset="55%" stop-color="#e63312"/>
+                  <stop offset="100%" stop-color="#ff6b4a"/>
+                </linearGradient>
+                <filter id="zoneGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="1.6" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <clipPath id="faceClip"><circle cx="50" cy="50" r="41"/></clipPath>
+              </defs>
+              <!-- polished chrome case -->
+              <circle cx="50" cy="50" r="49" fill="url(#bezelGrad)" stroke="#41657c" stroke-width="1.2"/>
+              <circle cx="50" cy="50" r="46.6" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1"/>
+              <!-- knurled grip edge -->
+              <circle cx="50" cy="50" r="47.8" fill="none" stroke="rgba(65,101,124,.55)" stroke-width="2.2" stroke-dasharray="1.6 2.1"/>
+              <circle cx="50" cy="50" r="44.2" fill="url(#bezelInner)" stroke="#5f8299" stroke-width=".9"/>
+              <circle cx="50" cy="50" r="42.4" fill="#5fb8a8"/>
+              <circle cx="50" cy="50" r="41" fill="url(#faceGrad)"/>
+              <g clip-path="url(#faceClip)">
+                <!-- fine guilloché rings -->
+                <g fill="none" stroke="rgba(23,54,93,.13)" stroke-width=".7">
+                  <circle cx="50" cy="50" r="38.5"/><circle cx="50" cy="50" r="35.5"/>
+                  <circle cx="50" cy="50" r="29.5"/><circle cx="50" cy="50" r="23.5"/>
+                  <circle cx="50" cy="50" r="17.5"/>
+                </g>
+                <!-- glowing zones: fresh mint -> teal -> deep cyan -->
+                <g fill="none" stroke-width="5.6" filter="url(#zoneGlow)">
+                  <path d="M21.9,66.3 A32.5,32.5 0 0 1 21.9,33.8" stroke="#a7e8c5"/>
+                  <path d="M21.9,33.8 A32.5,32.5 0 0 1 50,17.5" stroke="#34c98e"/>
+                  <path d="M50,17.5 A32.5,32.5 0 0 1 78.1,33.8" stroke="#0d9488"/>
+                  <path d="M78.1,33.8 A32.5,32.5 0 0 1 78.1,66.3" stroke="#115e59"/>
+                </g>
+                <!-- live progress arc, driven by the slider -->
+                <path id="sourArc" d="M21.9,66.3 A32.5,32.5 0 1 1 78.1,66.3" fill="none"
+                      stroke="#e63312" stroke-width="2.4" stroke-linecap="round"
+                      stroke-dasharray="0 999" filter="url(#zoneGlow)" opacity=".95"/>
+                <g id="sourTicks" stroke="#17365d" stroke-linecap="round"></g>
+                <g font-family="IBM Plex Mono,monospace" font-weight="700" font-size="6.4" fill="#17365d" text-anchor="middle">
+                  <text x="27.5" y="65.2">0</text><text x="27.5" y="39.2">25</text>
+                  <text x="50" y="26.2">50</text><text x="72.5" y="39.2">75</text>
+                  <text x="72.5" y="65.2">100</text>
+                </g>
+                <text x="50" y="71.5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="5.2" letter-spacing="1.8" fill="#0f766e">PT-28</text>
+                <text x="50" y="77.5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="4.4" letter-spacing="1.4" fill="#5b7d94">SOUR %</text>
+                <!-- elegant needle with luminous stripe + counterweight -->
+                <g id="sourNeedle" style="transform:rotate(-120deg)">
+                  <polygon points="50,15.5 52.1,52 47.9,52" fill="url(#needleGrad)"/>
+                  <polygon points="50,15.5 50,52 47.9,52" fill="#7c1406" opacity=".45"/>
+                  <line x1="50" y1="19" x2="50" y2="46" stroke="#ffe0d6" stroke-width="1.1" stroke-linecap="round"/>
+                  <circle cx="50" cy="58.5" r="3.4" fill="#7c1406" stroke="#ffb199" stroke-width=".8"/>
+                  <rect x="48.9" y="50" width="2.2" height="6" fill="#7c1406"/>
+                </g>
+                <circle cx="50" cy="50" r="5.8" fill="url(#bezelGrad)" stroke="#41657c" stroke-width="1"/>
+                <circle cx="50" cy="50" r="2.2" fill="#e63312"/>
+                <circle cx="48.4" cy="48.2" r="1.1" fill="rgba(255,255,255,.95)"/>
+                <!-- glass shine -->
+                <ellipse cx="35" cy="27" rx="21" ry="9.5" fill="rgba(255,255,255,.42)" transform="rotate(-30 35 27)"/>
+                <path d="M17,58 A37,37 0 0 1 30,20" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+              <circle cx="50" cy="50" r="41" fill="none" stroke="rgba(65,101,124,.65)" stroke-width="1"/>
+              <!-- chrome bezel screws -->
+              <g fill="url(#bezelGrad)" stroke="#41657c" stroke-width=".8">
+                <circle cx="19.4" cy="19.4" r="2.4"/><circle cx="80.6" cy="19.4" r="2.4"/>
+                <circle cx="19.4" cy="80.6" r="2.4"/><circle cx="80.6" cy="80.6" r="2.4"/>
+              </g>
+              <g stroke="#41657c" stroke-width=".9" stroke-linecap="round">
+                <path d="M17.9,17.9 L20.9,20.9"/><path d="M79.1,20.9 L82.1,17.9"/>
+                <path d="M17.9,82.1 L20.9,79.1"/><path d="M79.1,79.1 L82.1,82.1"/>
+              </g>
+            </svg>
+            <div class="sour-side">
+              <div class="sour-stage" id="sourStage">Fresh</div>
+              <div class="sour-digital"><span id="sourPh">~pH 6.0</span><small id="sourEst">ESTIMATE</small></div>
+              <div class="sour-segs" id="sourSegs" aria-hidden="true"></div>
+              <div class="sour-index"><span id="sourIndexLabel">Sour index</span><b id="sourPct">0%</b></div>
+            </div>
+          </div>
+        </div>
         <input type="range" id="previewRange" min="0" max="28" step="0.5" value="0" aria-label="Preview pickle day">
-        <p id="previewNote">Real turşu inside — brine gets cloudy, colors turn olive, the airlock bubbles away.</p>
+        <p class="sour-note" id="sourNote">Slide to preview — estimate by day, taste decides.</p>
         <button class="back-today" id="backToday" type="button">Back to today</button>
       </details>
     </section>
@@ -1094,6 +1282,11 @@
     sub:"Start a jar and watch the airlock bubble. After 4–5 days, open it and taste a sample: is it ready? Sometimes yes, sometimes not yet — tap your answer and it's saved on the jar.",
     previewLabel:"Slide to see how it changes",
     previewNote:"Real turşu inside — brine gets cloudy, colors turn olive, the airlock bubbles away.",
+    sourTitle:"SOUR METER", sourLab:"Fermentation lab · PT-28", sourEst:"ESTIMATE",
+    sourIndexLabel:"Sour index",
+    sourNote:"Slide to preview — estimate by day, taste decides.",
+    sourStages:["Fresh","Light sour","Half sour","Fully sour","Deep old-style"],
+    sourAria:"Sour meter: {stage}, estimated pH {ph}",
     backToday:"Back to today",
     marks:["<b>Day 0</b> start","<b>Day 3–4</b> light sour","<b>Day 4–7</b> half sour","<b>Day 7–10</b> fully sour"],
     startNow:"Start a jar now", toggleEarlier:"I started earlier", earlierLabel:"When did this jar go in?", setEarlier:"Set this jar",
@@ -1185,6 +1378,11 @@
     sub:"Bir kavanoz başlat ve hava kilidinin kabarcıklanışını izle. 4–5 gün sonra açıp bir örnek tat: hazır mı? Bazen evet, bazen henüz değil — cevabına dokun, kavanoza kaydedilsin.",
     previewLabel:"Nasıl değiştiğini görmek için kaydır",
     previewNote:"İçinde gerçek turşu var — salamura bulanıklaşır, renkler zeytin rengine döner, hava kilidi kabarcıklanır.",
+    sourTitle:"EKŞİLİK ÖLÇER", sourLab:"Fermantasyon laboratuvarı · PT-28", sourEst:"TAHMİNİ",
+    sourIndexLabel:"Ekşilik endeksi",
+    sourNote:"Önizlemek için kaydır — güne göre tahmindir, tadın karar verir.",
+    sourStages:["Taze","Hafif ekşi","Yarı ekşi","Tam ekşi","Derin eski usul"],
+    sourAria:"Ekşilik ölçer: {stage}, tahmini pH {ph}",
     backToday:"Bugüne dön",
     marks:["<b>Gün 0</b> başlangıç","<b>Gün 3–4</b> hafif ekşi","<b>Gün 4–7</b> yarı ekşi","<b>Gün 7–10</b> tam ekşi"],
     startNow:"Şimdi bir kavanoz başlat", toggleEarlier:"Daha önce başladım", earlierLabel:"Bu kavanoz ne zaman kuruldu?", setEarlier:"Bu kavanozu ayarla",
@@ -1276,6 +1474,11 @@
     sub:"התחילו צנצנת וצפו בבועות בנשם. אחרי 4–5 ימים פתחו וטעמו דוגמה: האם זה מוכן? לפעמים כן, לפעמים עדיין לא — הקישו על התשובה והיא תישמר על הצנצנת.",
     previewLabel:"החליקו כדי לראות איך זה משתנה",
     previewNote:"בפנים טורשו אמיתי — מי המלח מתעכרים, הצבעים הופכים לזית, והנשם מבעבע.",
+    sourTitle:"מד חמיצות", sourLab:"מעבדת תסיסה · PT-28", sourEst:"משוער",
+    sourIndexLabel:"מדד חמיצות",
+    sourNote:"החליקו לתצוגה מקדימה — הערכה לפי היום, הטעם שלכם קובע.",
+    sourStages:["טרי","חמוץ קלות","חצי חמוץ","חמוץ לגמרי","עמוק בסגנון ישן"],
+    sourAria:"מד חמיצות: {stage}, pH משוער {ph}",
     backToday:"חזרה להיום",
     marks:["<b>יום 0</b> התחלה","<b>יום 3–4</b> חמוץ קלות","<b>יום 4–7</b> חצי חמוץ","<b>יום 7–10</b> חמוץ לגמרי"],
     startNow:"התחילו צנצנת עכשיו", toggleEarlier:"התחלתי מוקדם יותר", earlierLabel:"מתי הצנצנת הזו נכנסה?", setEarlier:"קבעו את הצנצנת הזו",
@@ -1652,8 +1855,7 @@
     if(last){
       status="";
     } else if(realAge<4){
-      var sampleDay=jar.start+4*DAY;
-      status=T("statusEarly",{dur:fmtDur(sampleDay-now),date:fmtDate(sampleDay)});
+      status=""; /* the locked button already says when taste day comes */
     } else if(realAge<6){
       status=T("statusSampleTime");
     } else {
@@ -1807,6 +2009,65 @@
     });
   }
 
+  /* ================= Sour Meter =================
+     A laboratory-style estimate from the jar's age only — fresh on
+     Day 0, light sour around Day 4, half sour Day 7, fully sour
+     Day 10, deep old-style by 3–4 weeks. The pH readout is the
+     typical range for a salt-brine ferment at that age, marked
+     as an estimate; the taste test is still the real judge. */
+  var SOUR_POINTS=[ /* [day, sour fraction 0–1, est. pH] */
+    [0,0,6.0],[1,.06,5.4],[3,.20,4.8],[4,.32,4.4],[7,.55,3.9],
+    [10,.78,3.6],[14,.87,3.45],[21,.95,3.3],[28,1,3.2]];
+  function sourAt(day){
+    var d=Math.max(0,Math.min(28,day));
+    for(var i=1;i<SOUR_POINTS.length;i++){
+      if(d<=SOUR_POINTS[i][0]){
+        var a=SOUR_POINTS[i-1], b=SOUR_POINTS[i], t=(d-a[0])/(b[0]-a[0]);
+        return {f:a[1]+(b[1]-a[1])*t, ph:a[2]+(b[2]-a[2])*t};
+      }
+    }
+    return {f:1, ph:3.2};
+  }
+  function sourStageIdx(day){
+    if(day<2) return 0;
+    if(day<5.5) return 1;
+    if(day<8.5) return 2;
+    if(day<21) return 3;
+    return 4;
+  }
+  function buildSourSegs(){
+    var segs=$("sourSegs");
+    for(var s=0;s<10;s++) segs.appendChild(document.createElement("span"));
+    /* tick marks around the little round dial: −120°…+120° */
+    var ticks=$("sourTicks"), NS="http://www.w3.org/2000/svg";
+    for(var i=0;i<=40;i++){
+      var a=(-120+i*6)*Math.PI/180, major=(i%10===0), mid=(i%5===0);
+      var r1=major?36.2:(mid?37.4:38.4), r2=40.2;
+      var line=document.createElementNS(NS,"line");
+      line.setAttribute("x1",(50+r1*Math.sin(a)).toFixed(1));
+      line.setAttribute("y1",(50-r1*Math.cos(a)).toFixed(1));
+      line.setAttribute("x2",(50+r2*Math.sin(a)).toFixed(1));
+      line.setAttribute("y2",(50-r2*Math.cos(a)).toFixed(1));
+      line.setAttribute("stroke-width",major?"1.8":(mid?"1.1":"0.65"));
+      ticks.appendChild(line);
+    }
+  }
+  function updateSour(day){
+    var s=sourAt(day), stage=L[lang].sourStages[sourStageIdx(day)];
+    $("sourStage").textContent=stage;
+    $("sourPh").textContent="~pH "+s.ph.toFixed(1);
+    $("sourPct").textContent=Math.round(s.f*100)+"%";
+    $("sourNeedle").style.transform="rotate("+(-120+s.f*240).toFixed(1)+"deg)";
+    $("sourArc").setAttribute("stroke-dasharray",(s.f*136.1).toFixed(1)+" 999");
+    var lit=Math.round(s.f*10);
+    var segEls=$("sourSegs").children;
+    for(var i=0;i<segEls.length;i++){
+      segEls[i].className=(i<lit ? "on"+(i>=8?" hot":"") : "");
+    }
+    $("sourMeter").setAttribute("aria-label",
+      T("sourAria",{stage:stage,ph:s.ph.toFixed(1)}));
+  }
+
   function render(){
     var jar=jars[current], realAge=ageDays(jar);
     var shown = previewDay===null ? realAge : previewDay;
@@ -1838,7 +2099,7 @@
         openBtn.textContent=T("tasteLocked",{dur:fmtDur(sampleDay-Date.now())});
         $("jarCaption").innerHTML=lt
           ? T(lt.result==="yes" ? "captionReadyDone" : "captionClosedDone")
-          : T("captionLocked",{date:fmtDateLong(sampleDay)});
+          : ""; /* no extra early/taste-day lines under the meter */
       } else {
         openBtn.textContent=T(openBtnKey);
         $("jarCaption").innerHTML=T(captionKey);
@@ -1878,6 +2139,7 @@
     if(previewDay===null){ range.value=Math.min(28,realAge); }
     $("previewOut").textContent=T("day")+" "+Math.floor(parseFloat(range.value));
     $("backToday").className="back-today"+(previewDay!==null?" show":"");
+    updateSour(shown);
   }
 
   $("previewRange").addEventListener("input",function(){
@@ -2132,7 +2394,7 @@
       b.setAttribute("aria-pressed",on?"true":"false");
     });
     $("mainTitle").innerHTML=T("mainTitle");
-    ["subText","previewLabel","previewNote","backToday","startNow","toggleEarlier","earlierLabel","setEarlier",
+    ["subText","sourTitle","sourEst","sourIndexLabel","sourNote","backToday","startNow","toggleEarlier","earlierLabel","setEarlier",
      "addJar","removeJar","reminderBtnText","tasteDaysH","tasteDaysSub","saltH","saltSub","waterLabel","guideH","guideSub","recipesH","recipesSub",
      "tipsH","footerNote","credit"].forEach(function(id){ $(id).textContent=T(id==="subText"?"sub":id); });
     if(!clearArmed) $("clearAll").textContent=T("clearAll");
@@ -2197,6 +2459,7 @@
   if(phoneMq.addEventListener) phoneMq.addEventListener("change",setFolded);
   setFolded();
 
+  buildSourSegs();
   applyLang(lang);
   setInterval(function(){ if(previewDay===null) render(); },60000);
 })();
