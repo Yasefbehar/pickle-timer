@@ -206,10 +206,6 @@
   .reminder-hint{margin:8px 2px 0;text-align:center;color:var(--navy2);
     font-weight:800;font-size:.92rem;line-height:1.45}
   .reminder-hint b{display:block;color:var(--green-d);font-size:1.14rem;margin-bottom:2px}
-  .reminder-alt{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:100%;
-    margin:10px auto 0;min-height:44px;padding:9px 18px;border:2px solid var(--navy);border-radius:999px;
-    background:#fff;color:var(--navy);font-weight:900;font-size:.94rem;line-height:1.25;text-align:center;text-decoration:none}
-  .reminder-alt:active{background:var(--soft)}
 
   h2{font-family:"Baloo 2",cursive;font-size:1.45rem;margin:0 0 4px}
   .card-sub{color:var(--muted);font-weight:700;margin:0 0 14px;line-height:1.45}
@@ -792,12 +788,11 @@
           <button class="btn btn-primary" id="startNow" type="button">Start a jar now</button>
           <button class="btn btn-ghost" id="toggleEarlier" type="button">I started earlier</button>
         </div>
-        <a class="reminder-btn" id="reminderBtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noopener">
+        <a class="reminder-btn" id="reminderBtn" href="https://yasefbehar.github.io/pickle-timer/reminders/taste-2026-12-28.ics">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="rgba(255,255,255,.16)" stroke="currentColor" stroke-width="2"/><path d="M3 10h18" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="m9 16 2 2 4-4.5" stroke="#ffd97a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span id="reminderBtnText">Add taste reminder to calendar</span>
         </a>
         <p class="reminder-hint" id="reminderHint" aria-live="polite"></p>
-        <a class="reminder-alt" id="reminderApple" href="#" download="taste-the-pickles.ics"><span id="reminderAppleText">Use Apple Calendar instead? Download the reminder</span></a>
         <div class="earlier" id="earlierBox">
           <label for="startInput" id="earlierLabel">When did this jar go in?</label>
           <div class="row">
@@ -1135,12 +1130,8 @@
     nextDone:"This jar is done fermenting — <span>into the fridge</span> and enjoy it first.",
     startedHint:"{jar} started {when}. Saved on this device until you clear it.",
     reminderBtnText:"Add taste reminder to calendar",
-    reminderHint:"<b>{date} · 10:00 AM</b>Tap the big button — Google Calendar opens with it filled in. Tap Save there.",
-    reminderOpening:"Google Calendar should open now — tap Save there, then look at {date} · 10:00 AM.",
-    reminderAppleText:"Use Apple Calendar instead? Download the reminder",
-    reminderAppleOpening:"Your Apple Calendar reminder is downloading — open the file and tap Add, then look at {date} · 10:00 AM.",
-    reminderTitle:"Taste the pickles 🥒",
-    reminderDesc:"Day 4 — open the jar and taste a sample with a clean fork, never fingers. Ready? Move it to the fridge. Not yet? Close it back up and wait 2 more days.",
+    reminderHint:"<b>{date} · 10:00 AM</b>Tap the big button — your iPhone calendar opens. Tap Add / Subscribe there. It's free — no payment, ever.",
+    reminderOpening:"Your iPhone calendar should open now — tap Add / Subscribe there (free, no payment), then look at {date} · 10:00 AM.",
     waterOut:"{l} L · {c} cups", saltGrams:"{g} g salt",
     saltSpoons:"about {t} tablespoon{s} of table salt, dissolved in the water",
     durNow:"now", durDay:"day", durDays:"days", durHr:"hr", durMin:"min",
@@ -1230,12 +1221,8 @@
     nextDone:"Bu kavanozun fermantasyonu bitti — <span>buzdolabına kaldır</span> ve ilk onu ye.",
     startedHint:"{jar} {when} tarihinde başladı. Temizleyene kadar bu cihazda saklanır.",
     reminderBtnText:"Tadım hatırlatıcısını takvime ekle",
-    reminderHint:"<b>{date} · saat 10.00</b>Büyük düğmeye dokun — Google Takvim dolu olarak açılır. Orada Kaydet'e dokun.",
-    reminderOpening:"Google Takvim şimdi açılmalı — orada Kaydet'e dokun, sonra {date} saat 10.00'a bak.",
-    reminderAppleText:"Apple Takvim mi kullanıyorsun? Hatırlatıcıyı indir",
-    reminderAppleOpening:"Apple Takvim hatırlatıcın indiriliyor — dosyayı aç ve Ekle'ye dokun, sonra {date} saat 10.00'a bak.",
-    reminderTitle:"Turşuyu tat 🥒",
-    reminderDesc:"Gün 4 — kavanozu aç ve temiz bir çatalla bir örnek tat, asla parmakla değil. Hazır mı? Buzdolabına kaldır. Henüz değil mi? Tekrar kapat ve 2 gün daha bekle.",
+    reminderHint:"<b>{date} · saat 10.00</b>Büyük düğmeye dokun — iPhone takvimin açılır. Orada Ekle / Abone Ol'a dokun. Ücretsizdir — ödeme yok.",
+    reminderOpening:"iPhone takvimin şimdi açılmalı — orada Ekle / Abone Ol'a dokun (ücretsiz, ödeme yok), sonra {date} saat 10.00'a bak.",
     waterOut:"{l} L · {c} bardak", saltGrams:"{g} g tuz",
     saltSpoons:"yaklaşık {t} yemek kaşığı sofra tuzu, suda eritilmiş",
     durNow:"şimdi", durDay:"gün", durDays:"gün", durHr:"sa", durMin:"dk",
@@ -1325,12 +1312,8 @@
     nextDone:"הצנצנת הזו סיימה לתסוס — <span>למקרר</span> ותיהנו ממנה ראשונה.",
     startedHint:"{jar} התחילה ב־{when}. נשמר במכשיר הזה עד שתנקו.",
     reminderBtnText:"הוסיפו תזכורת טעימה ליומן",
-    reminderHint:"<b>{date} · 10:00</b>הקישו על הכפתור הגדול — Google Calendar ייפתח כשהכול כבר ממולא. הקישו שם על שמור.",
-    reminderOpening:"Google Calendar אמור להיפתח עכשיו — הקישו שם על שמור, ואז בדקו את {date} בשעה 10:00.",
-    reminderAppleText:"משתמשים ב-Apple Calendar? הורידו את התזכורת",
-    reminderAppleOpening:"התזכורת ל-Apple Calendar יורדת עכשיו — פתחו את הקובץ והקישו על הוסף, ואז בדקו את {date} בשעה 10:00.",
-    reminderTitle:"לטעום את החמוצים 🥒",
-    reminderDesc:"יום 4 — פתחו את הצנצנת וטעמו דוגמה במזלג נקי, אף פעם לא באצבעות. מוכן? העבירו למקרר. עדיין לא? סגרו בחזרה וחכו עוד יומיים.",
+    reminderHint:"<b>{date} · 10:00</b>הקישו על הכפתור הגדול — יומן ה-iPhone ייפתח. הקישו שם על הוסף / הירשם. זה בחינם — בלי תשלום.",
+    reminderOpening:"יומן ה-iPhone אמור להיפתח עכשיו — הקישו שם על הוסף / הירשם (בחינם, בלי תשלום), ואז בדקו את {date} בשעה 10:00.",
     waterOut:"{l} ליטר · {c} כוסות", saltGrams:"{g} גרם מלח",
     saltSpoons:"כ־{t} כפות מלח שולחן, מומסות במים",
     durNow:"עכשיו", durDay:"יום", durDays:"ימים", durHr:"שעות", durMin:"דקות",
@@ -1949,113 +1932,39 @@
 
 
   /* ----- Taste-day calendar reminder -----
-     A web app cannot wake the phone by itself, so one tap hands the
-     phone's own calendar a Day 4, 10:00 AM event with alerts 1 hour
-     before and at 10:00. The calendar does the reminding, and the
-     event can be deleted there anytime. Floating local time (no Z)
-     means 10:00 wherever the phone is.
-
-     The big button is a Google Calendar template link (https,
-     target=_blank): it opens pre-filled — Day 4, 10:00 AM local
-     time via ctz — and one tap on Save there adds it. An earlier
-     version pointed the big button at a data:text/calendar URI,
-     but on Yasef's iPhone (home-screen app, Dec 24, 2026) tapping
-     it opened nothing at all, so that path is gone.
-     Underneath, a smaller link downloads the same event as an
-     .ics file for Apple Calendar. Both are real links whose hrefs
-     are refreshed on every render, so a tap works even if the
-     click handlers below are blocked. */
+     One tap on the big navy button opens a hosted .ics file for the
+     taste day (jar start + 4 days; today + 4 if there is no jar yet):
+       https://yasefbehar.github.io/pickle-timer/reminders/taste-YYYY-MM-DD.ics
+     On Yasef's iPhone (Dec 24, 2026) that link opened his iPhone
+     calendar directly, no sign-in, showing Add / Subscribe —
+     Apple's word for adding it, free, no payment — and the pink
+     "Taste the pickles" event landed on Monday Dec 28 at 10:00 AM.
+     So the button is that same hosted link, with the date swapped
+     to this jar's taste day. The href is refreshed on every render,
+     so a tap works even if the click handler below is blocked. */
   function reminderDate(jar){
     var start = (jar && isFinite(jar.start)) ? jar.start : Date.now();
     var d = new Date(start);
     d.setDate(d.getDate()+4);          /* Day 4, calendar days */
     d.setHours(10,0,0,0);              /* 10:00 AM local */
-    if(d.getTime() <= Date.now()){     /* Day 4 already passed: tomorrow 10 AM */
-      d = new Date(); d.setDate(d.getDate()+1); d.setHours(10,0,0,0);
-    }
     return d.getTime();
   }
-  function icsEscape(t){
-    return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\\;")
-      .replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");
+  function hostedIcsUrl(when){
+    var d=new Date(when), p=function(n){return (n<10?"0":"")+n;};
+    return "https://yasefbehar.github.io/pickle-timer/reminders/taste-"+
+      d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+".ics";
   }
-  function icsFold(line){
-    /* RFC 5545: fold long lines, continuation lines start with a space */
-    var out=[];
-    while(line.length>60){
-      var cut=60;
-      var code=line.charCodeAt(cut-1);
-      if(code>=0xD800 && code<=0xDBFF) cut--; /* don't split an emoji */
-      out.push(line.slice(0,cut));
-      line=" "+line.slice(cut);
-    }
-    out.push(line);
-    return out.join("\r\n");
-  }
-  function icsLocal(t){
-    var d=new Date(t), p=function(n){return (n<10?"0":"")+n;};
-    return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"T"+
-           p(d.getHours())+p(d.getMinutes())+p(d.getSeconds());
-  }
-  function icsUtc(t){
-    var d=new Date(t), p=function(n){return (n<10?"0":"")+n;};
-    return d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+"T"+
-           p(d.getUTCHours())+p(d.getUTCMinutes())+p(d.getUTCSeconds())+"Z";
-  }
-  function buildIcs(jar,when){
-    var lines=[
-      "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Pickle Timer//Taste Reminder//EN",
-      "CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT",
-      "UID:pickle-timer-"+Math.round(jar.start)+"-"+when+"@pickle-timer",
-      "DTSTAMP:"+icsUtc(Date.now()),
-      "DTSTART:"+icsLocal(when),
-      "DTEND:"+icsLocal(when+30*60000),
-      "SUMMARY:"+icsEscape(T("reminderTitle")),
-      "DESCRIPTION:"+icsEscape(T("reminderDesc")),
-      "BEGIN:VALARM","ACTION:DISPLAY",
-      "DESCRIPTION:"+icsEscape(T("reminderTitle")),
-      "TRIGGER:-PT1H","END:VALARM",
-      "BEGIN:VALARM","ACTION:DISPLAY",
-      "DESCRIPTION:"+icsEscape(T("reminderTitle")),
-      "TRIGGER:PT0S","END:VALARM",
-      "END:VEVENT","END:VCALENDAR"
-    ];
-    return lines.map(icsFold).join("\r\n")+"\r\n";
-  }
-  function googleCalUrl(when){
-    var tz="";
-    try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""; }catch(e){}
-    return "https://calendar.google.com/calendar/render?action=TEMPLATE"+
-      "&text="+encodeURIComponent(T("reminderTitle"))+
-      "&dates="+icsLocal(when)+"/"+icsLocal(when+30*60000)+
-      "&details="+encodeURIComponent(T("reminderDesc"))+
-      (tz ? "&ctz="+encodeURIComponent(tz) : "");
-  }
-  var appleIcsUrl=null;
   function refreshReminder(jar){
     var when=reminderDate(jar);
     $("reminderHint").innerHTML=T("reminderHint",{date:fmtDateLong(when)});
-    /* Main button: Google Calendar, pre-filled, opens in a new tab. */
-    $("reminderBtn").href=googleCalUrl(when);
-    /* Secondary: the same event as a downloadable .ics file. */
-    if(appleIcsUrl) URL.revokeObjectURL(appleIcsUrl);
-    appleIcsUrl=URL.createObjectURL(
-      new Blob([buildIcs(jar,when)],{type:"text/calendar;charset=utf-8"}));
-    $("reminderApple").href=appleIcsUrl;
+    $("reminderBtn").href=hostedIcsUrl(when);
   }
   $("reminderBtn").addEventListener("click",function(){
     var jar=jars[current];
     var when=reminderDate(jar);
-    this.href=googleCalUrl(when); /* fresh date/language, then the
-                                    real target=_blank link opens it */
+    this.href=hostedIcsUrl(when); /* fresh taste-day date, then the
+                                     real link opens the iPhone calendar */
     $("reminderHint").textContent=T("reminderOpening",{date:fmtDateLong(when)});
-  });
-  $("reminderApple").addEventListener("click",function(){
-    var jar=jars[current];
-    var when=reminderDate(jar);
-    refreshReminder(jar); /* fresh date/language in the .ics file,
-                             then the download link does its work */
-    $("reminderHint").textContent=T("reminderAppleOpening",{date:fmtDateLong(when)});
   });
 
   /* ----- Salt calculator: any jar size, liters or cups -----
@@ -2224,7 +2133,7 @@
     });
     $("mainTitle").innerHTML=T("mainTitle");
     ["subText","previewLabel","previewNote","backToday","startNow","toggleEarlier","earlierLabel","setEarlier",
-     "addJar","removeJar","reminderBtnText","reminderAppleText","tasteDaysH","tasteDaysSub","saltH","saltSub","waterLabel","guideH","guideSub","recipesH","recipesSub",
+     "addJar","removeJar","reminderBtnText","tasteDaysH","tasteDaysSub","saltH","saltSub","waterLabel","guideH","guideSub","recipesH","recipesSub",
      "tipsH","footerNote","credit"].forEach(function(id){ $(id).textContent=T(id==="subText"?"sub":id); });
     if(!clearArmed) $("clearAll").textContent=T("clearAll");
     var marks=document.querySelectorAll(".marks span");
