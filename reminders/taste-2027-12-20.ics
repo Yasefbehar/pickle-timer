@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pickle Timer//EN
+BEGIN:VEVENT
+UID:pickle-2027-12-20@yasefbehar.github.io
+DTSTAMP:20261224T160000Z
+DTSTART:20271220T100000
+DTEND:20271220T103000
+SUMMARY:Taste the pickles 🥒
+DESCRIPTION:Day 4 - taste with a clean fork, no fingers. If sour enough, fridge the jar.
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Taste the pickles in 1 hour
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Taste the pickles now
+END:VALARM
+END:VEVENT
+END:VCALENDAR

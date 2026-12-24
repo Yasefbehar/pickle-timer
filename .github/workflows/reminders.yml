@@ -1,0 +1,31 @@
+name: Generate taste reminders
+on:
+  push:
+    paths: ['.github/workflows/reminders.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate ics files
+        run: |
+          python3 - <<'PY'
+          import datetime, os
+          os.makedirs('reminders', exist_ok=True)
+          start=datetime.date(2026,12,24)
+          for i in range(730):
+              d=start+datetime.timedelta(days=i)
+              ds=d.strftime('%Y%m%d'); iso=d.isoformat()
+              lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pickle Timer//EN','BEGIN:VEVENT',f'UID:pickle-{iso}@yasefbehar.github.io','DTSTAMP:20261224T160000Z',f'DTSTART:{ds}T100000',f'DTEND:{ds}T103000','SUMMARY:Taste the pickles 🥒','DESCRIPTION:Day 4 - taste with a clean fork, no fingers. If sour enough, fridge the jar.','BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:Taste the pickles in 1 hour','END:VALARM','BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Taste the pickles now','END:VALARM','END:VEVENT','END:VCALENDAR','']
+              open(f'reminders/taste-{iso}.ics','w',newline='\r\n').write('\r\n'.join(lines))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "Pickle Timer"
+          git config user.email "actions@github.com"
+          git add reminders
+          git commit -m "Add taste reminder calendar files" || exit 0
+          git push
