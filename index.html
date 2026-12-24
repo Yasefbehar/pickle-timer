@@ -241,6 +241,115 @@
   .salt-result .grams{font-family:"Baloo 2",cursive;font-size:2.6rem;line-height:1;color:var(--navy)}
   .salt-result p{margin:6px 0 0;color:var(--muted);font-weight:800}
 
+
+  /* ---------- Salt calculator: cups pouring into the jar ---------- */
+  .pour-scene{position:relative;direction:ltr;max-width:380px;margin:4px auto 2px}
+  .pour-scene svg{width:100%;height:auto;display:block}
+  .cup-counter{position:absolute;left:2%;bottom:4%;font-family:"Baloo 2",cursive;font-size:2rem;line-height:1;color:var(--navy);
+    background:rgba(255,255,255,.92);border:2px solid var(--line);border-radius:16px;padding:7px 14px;box-shadow:0 8px 18px rgba(23,54,93,.14)}
+  .cup-counter small{font-size:1.05rem;color:var(--green-d);font-weight:800}
+  .cup-counter.pop{animation:counterPop .32s ease}
+  @keyframes counterPop{40%{transform:scale(1.16) rotate(-2deg)}}
+  #pourCup{transform-box:fill-box;transform-origin:88% 22%;transition:transform .45s cubic-bezier(.3,1.4,.4,1)}
+  .pour-scene.pouring #pourCup{transform:rotate(34deg)}
+  .pour-stream{opacity:0;stroke-dasharray:7 6}
+  .pour-scene.pouring .pour-stream{opacity:1;animation:streamFlow .28s linear infinite}
+  @keyframes streamFlow{to{stroke-dashoffset:-13}}
+  .glug{opacity:0}
+  .pour-scene.pouring .glug{animation:glugUp .7s ease-in infinite}
+  .pour-scene.pouring .glug.g2{animation-delay:.22s}.pour-scene.pouring .glug.g3{animation-delay:.44s}
+  @keyframes glugUp{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+  .splash{opacity:0}
+  .pour-scene.pouring .splash{animation:splashUp .55s ease-out infinite}
+  .pour-scene.pouring .splash.s2{animation-delay:.18s}.pour-scene.pouring .splash.s3{animation-delay:.36s}
+  @keyframes splashUp{0%{opacity:0;transform:translateY(0) scale(.6)}35%{opacity:1}100%{opacity:0;transform:translateY(-15px) scale(1.15)}}
+  #jarWater{transition:y .65s ease,height .65s ease}
+  #jarSurface{transition:cy .65s ease}
+  .cup-pips{direction:ltr;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-width:430px;margin:8px auto 2px}
+  .pip{position:relative;min-height:42px;border:2px solid var(--line);background:#fff;border-radius:6px 6px 11px 11px;
+    clip-path:polygon(4% 0,96% 0,88% 100%,12% 100%);padding:0;overflow:hidden;font-weight:900;font-size:.8rem;color:var(--navy2)}
+  .pip .pip-fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#9fd8f2,#5aa9e6);transition:height .5s ease}
+  .pip .pip-num{position:relative;z-index:1}
+  .pip.full{color:#0d3a5c}
+  .pip.picked{outline:3px solid var(--gold);outline-offset:1px}
+  .water-row{display:grid;grid-template-columns:58px 1fr 58px;gap:10px;align-items:center;margin-top:10px}
+  .step-btn{min-height:58px;border-radius:50%;border:3px solid var(--navy);background:#fff;color:var(--navy);
+    font-family:"Baloo 2",cursive;font-size:1.9rem;line-height:1;padding:0;box-shadow:0 6px 14px rgba(23,54,93,.15)}
+  .step-btn:active{background:var(--navy);color:#fff;transform:scale(.94)}
+  .water-row input[type=range]{height:48px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;width:100%}
+  .water-row input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:#cfe6d4}
+  .water-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:34px;height:34px;margin-top:-12px;
+    border-radius:50%;background:var(--green);border:3px solid #fff;box-shadow:0 3px 10px rgba(20,122,62,.45)}
+  .water-row input[type=range]::-moz-range-track{height:10px;border-radius:999px;background:#cfe6d4}
+  .water-row input[type=range]::-moz-range-progress{height:10px;border-radius:999px;background:var(--green)}
+  .water-row input[type=range]::-moz-range-thumb{width:27px;height:27px;border-radius:50%;background:var(--green);
+    border:3px solid #fff;box-shadow:0 3px 10px rgba(20,122,62,.45)}
+  @media(max-width:640px){
+    .cup-counter{font-size:1.7rem;padding:6px 12px}
+    .pip{min-height:40px;font-size:.76rem}
+    .water-row{grid-template-columns:54px 1fr 54px;gap:8px}
+    .step-btn{min-height:54px}
+  }
+
+  /* ---------- Step-by-step making guide ---------- */
+  .guide-scene{direction:ltr;max-width:380px;margin:2px auto 0;background:linear-gradient(180deg,#f4fbf2,#e9f6ec);
+    border:2px solid var(--line);border-radius:20px;padding:6px 8px 0;overflow:hidden}
+  .guide-scene svg{width:100%;height:auto;display:block}
+  .guide-scene .g{opacity:0;transition:opacity .35s ease}
+  .guide-scene[data-step="1"] .g-wash,.guide-scene[data-step="2"] .g-pack,
+  .guide-scene[data-step="3"] .g-pack,.guide-scene[data-step="3"] .g-spices,.guide-scene[data-step="4"] .g-mix,
+  .guide-scene[data-step="5"] .g-pack,.guide-scene[data-step="5"] .g-water,.guide-scene[data-step="5"] .g-pour,
+  .guide-scene[data-step="6"] .g-pack,.guide-scene[data-step="6"] .g-water,.guide-scene[data-step="6"] .g-weight,
+  .guide-scene[data-step="7"] .g-pack,.guide-scene[data-step="7"] .g-water,.guide-scene[data-step="7"] .g-weight,.guide-scene[data-step="7"] .g-airlock,
+  .guide-scene[data-step="8"] .g-pack,.guide-scene[data-step="8"] .g-water,.guide-scene[data-step="8"] .g-weight,.guide-scene[data-step="8"] .g-airlock,.guide-scene[data-step="8"] .g-clock,
+  .guide-scene[data-step="9"] .g-pack,.guide-scene[data-step="9"] .g-water,.guide-scene[data-step="9"] .g-taste,
+  .guide-scene[data-step="10"] .g-fridge,.guide-scene[data-step="10"] .g-pack,.guide-scene[data-step="10"] .g-water,.guide-scene[data-step="10"] .g-weight{opacity:1}
+  .guide-scene[data-step="1"] .drop{animation:dropFall .8s ease-in infinite}
+  .guide-scene[data-step="1"] .drop.d2{animation-delay:.25s}.guide-scene[data-step="1"] .drop.d3{animation-delay:.5s}
+  @keyframes dropFall{0%{transform:translateY(-14px);opacity:0}35%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+  .guide-scene[data-step="1"] .wash-cuke{animation:washWiggle 1s ease-in-out infinite alternate}
+  @keyframes washWiggle{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+  .guide-scene[data-step="3"] .spice-fall{animation:spiceDrop 1.1s ease-in infinite}
+  .guide-scene[data-step="3"] .spice-fall.f2{animation-delay:.35s}.guide-scene[data-step="3"] .spice-fall.f3{animation-delay:.7s}
+  @keyframes spiceDrop{0%{transform:translateY(-34px);opacity:0}30%{opacity:1}85%{opacity:1}100%{transform:translateY(38px);opacity:0}}
+  .guide-scene[data-step="2"] .g-pack{animation:packIn .9s cubic-bezier(.3,1.3,.4,1)}
+  @keyframes packIn{from{transform:translateY(-46px)}to{transform:translateY(0)}}
+  .guide-scene[data-step="4"] .swirl{transform-box:fill-box;transform-origin:center;animation:swirlSpin 1.6s linear infinite}
+  @keyframes swirlSpin{to{transform:rotate(360deg)}}
+  .guide-scene[data-step="4"] .salt-fall{animation:spiceDrop 1s ease-in infinite}
+  .guide-scene[data-step="5"] .g-pour-jug{transform-box:fill-box;transform-origin:85% 20%;animation:jugTilt .8s ease forwards}
+  @keyframes jugTilt{to{transform:rotate(36deg)}}
+  .guide-scene[data-step="5"] .pour-stream{opacity:1;animation:streamFlow .28s linear infinite}
+  .guide-scene[data-step="5"] .g-water{animation:waterRise 1.6s ease forwards}
+  @keyframes waterRise{from{transform:translateY(58px)}to{transform:translateY(0)}}
+  .guide-scene[data-step="6"] .g-weight{animation:weightDrop .9s cubic-bezier(.3,1.4,.4,1)}
+  @keyframes weightDrop{from{transform:translateY(-52px)}to{transform:translateY(0)}}
+  .guide-scene[data-step="7"] .g-airlock,.guide-scene[data-step="8"] .g-airlock{animation:lidDrop .8s cubic-bezier(.3,1.35,.4,1)}
+  @keyframes lidDrop{from{transform:translateY(-40px)}to{transform:translateY(0)}}
+  .guide-scene .air-b{opacity:0}
+  .guide-scene[data-step="7"] .air-b,.guide-scene[data-step="8"] .air-b{animation:airUp 1.3s ease-in infinite}
+  .guide-scene .air-b.b2{animation-delay:.4s}.guide-scene .air-b.b3{animation-delay:.8s}
+  @keyframes airUp{0%{opacity:0;transform:translateY(6px)}35%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+  .guide-scene[data-step="8"] .clock-hand{transform-box:fill-box;transform-origin:50% 92%;animation:clockSpin 2.4s linear infinite}
+  @keyframes clockSpin{to{transform:rotate(360deg)}}
+  .guide-scene[data-step="9"] .g-fork{animation:forkTaste 2.2s ease-in-out infinite}
+  @keyframes forkTaste{0%,100%{transform:translateY(-34px)}45%,60%{transform:translateY(26px)}}
+  .guide-scene[data-step="10"] .snow{animation:snowTwinkle 1.2s ease-in-out infinite alternate}
+  @keyframes snowTwinkle{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1.12)}}
+  .guide-step-title{font-family:"Baloo 2",cursive;font-size:1.35rem;margin:12px 0 2px;text-align:center}
+  .guide-step-text{color:var(--navy2);font-weight:800;line-height:1.5;margin:0 auto;max-width:440px;text-align:center;min-height:3em}
+  .guide-dots{display:flex;gap:7px;justify-content:center;margin:12px 0 4px}
+  .guide-dots span{width:11px;height:11px;border-radius:50%;background:#cfe6d4;transition:all .3s ease}
+  .guide-dots span.on{background:var(--green);transform:scale(1.35)}
+  .guide-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:10px}
+  .guide-nav .btn{min-height:56px}
+  .guide-play{min-width:64px;border-radius:16px;border:2px solid var(--gold);background:#fff8e6;color:#9a6a00;
+    font-size:1.35rem;font-weight:900;padding:10px 14px}
+  @media(prefers-reduced-motion:reduce){
+    .pour-scene *, .guide-scene *{animation:none !important;transition:none !important}
+    .pour-scene.pouring #pourCup{transform:none}
+  }
+
   .tips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .tips li{display:flex;gap:12px;font-weight:800;color:var(--navy2);line-height:1.5}
   .tips .dot{flex:0 0 30px;height:30px;border-radius:50%;background:#e2f6e4;color:var(--green-d);display:grid;place-items:center;font-weight:900}
@@ -662,22 +771,63 @@
         <p class="hint" id="startedHint"></p>
       </section>
 
-
-      <details class="card acc" open>
-        <summary><h2 id="tasteDaysH">Taste days</h2></summary>
-        <p class="card-sub" id="tasteDaysSub">Room temperature, cucumbers under the brine. Warmer kitchen = a little faster.</p>
-        <ul class="timeline" id="timeline"></ul>
-      </details>
-
-
       <details class="card acc" open>
         <summary><h2 id="saltH">Salt brine, no guessing</h2></summary>
         <p class="card-sub" id="saltSub">Slide to your water. Classic 3.5% is the sweet spot for cucumbers.</p>
         <div class="calc-grid">
           <label for="waterRange" id="waterLabel">Water</label>
-          <output id="waterOut">1.0 L</output>
+          <output id="waterOut">1.00 L · 4.2 cups</output>
         </div>
-        <input type="range" id="waterRange" min="0.5" max="4" step="0.25" value="1" aria-label="Liters of water">
+        <div class="pour-scene" id="pourScene">
+          <svg viewBox="0 0 360 196" aria-hidden="true">
+            <ellipse cx="245" cy="184" rx="72" ry="9" fill="rgba(23,54,93,.13)"/>
+            <!-- cucumbers waiting in the jar -->
+            <g>
+              <rect x="206" y="86" width="24" height="86" rx="12" fill="#5da83c" transform="rotate(-5 218 129)"/>
+              <rect x="233" y="80" width="24" height="92" rx="12" fill="#74bc4a"/>
+              <rect x="260" y="88" width="24" height="84" rx="12" fill="#4c9433" transform="rotate(5 272 130)"/>
+              <g fill="#3d7a26" opacity=".55">
+                <circle cx="216" cy="104" r="2.6"/><circle cx="220" cy="132" r="2.6"/><circle cx="245" cy="100" r="2.6"/>
+                <circle cx="245" cy="138" r="2.6"/><circle cx="272" cy="108" r="2.6"/><circle cx="270" cy="140" r="2.6"/>
+              </g>
+            </g>
+            <rect id="jarWater" x="198" y="120" width="94" height="52" fill="rgba(120,195,235,.55)"/>
+            <ellipse id="jarSurface" cx="245" cy="120" rx="47" ry="6" fill="rgba(190,230,250,.9)"/>
+            <g fill="rgba(255,255,255,.95)">
+              <circle class="splash" cx="232" cy="112" r="4"/>
+              <circle class="splash s2" cx="246" cy="110" r="5"/>
+              <circle class="splash s3" cx="259" cy="112" r="3.6"/>
+            </g>
+            <path d="M212,52 L278,52 L278,66 C278,78 292,82 292,96 L292,160 C292,174 282,180 268,180 L222,180 C208,180 198,174 198,160 L198,96 C198,82 212,78 212,66 Z"
+                  fill="none" stroke="rgba(110,165,150,.9)" stroke-width="4.5"/>
+            <rect x="207" y="100" width="8" height="62" rx="4" fill="rgba(255,255,255,.65)"/>
+            <!-- pouring stream: glug glug glug -->
+            <path class="pour-stream" d="M158,66 C190,58 218,60 240,74" fill="none" stroke="#5aa9e6" stroke-width="7" stroke-linecap="round"/>
+            <path class="pour-stream" d="M158,66 C190,58 218,60 240,74" fill="none" stroke="#bfe6fa" stroke-width="3" stroke-linecap="round"/>
+            <!-- measuring cup -->
+            <g id="pourCup">
+              <path d="M52,38 L148,38 L136,112 C135,122 128,128 118,128 L80,128 C70,128 63,122 62,112 Z"
+                    fill="rgba(215,242,252,.75)" stroke="rgba(90,160,200,.95)" stroke-width="3.5"/>
+              <path d="M58,62 L142,62 L136,112 C135,122 128,128 118,128 L80,128 C70,128 63,122 62,112 Z" fill="rgba(110,190,235,.65)"/>
+              <g stroke="rgba(44,83,127,.65)" stroke-width="3" stroke-linecap="round">
+                <path d="M124,52 L140,52"/><path d="M122,72 L138,72"/><path d="M120,92 L135,92"/><path d="M118,110 L132,110"/>
+              </g>
+              <path d="M52,52 C30,52 26,78 34,94 C40,106 52,108 60,106" fill="none" stroke="rgba(90,160,200,.95)" stroke-width="6" stroke-linecap="round"/>
+              <g fill="rgba(255,255,255,.95)">
+                <circle class="glug" cx="88" cy="92" r="6"/>
+                <circle class="glug g2" cx="106" cy="98" r="4.6"/>
+                <circle class="glug g3" cx="74" cy="100" r="4"/>
+              </g>
+            </g>
+          </svg>
+          <div class="cup-counter" id="cupCounter">4.2 <small>cups</small></div>
+        </div>
+        <div class="cup-pips" id="cupPips" role="group" aria-label="Cups of water"></div>
+        <div class="water-row">
+          <button class="step-btn" id="waterMinus" type="button" aria-label="Less water">−</button>
+          <input type="range" id="waterRange" min="0.25" max="4" step="0.05" value="1" aria-label="Liters of water">
+          <button class="step-btn" id="waterPlus" type="button" aria-label="More water">+</button>
+        </div>
         <div class="strength" id="strengthRow">
           <button type="button" data-pct="3">Light · 3%</button>
           <button type="button" data-pct="3.5" class="picked">Classic · 3.5%</button>
@@ -687,6 +837,140 @@
           <div class="grams" id="saltGrams">35 g salt</div>
           <p id="saltSpoons">about 2 tablespoons of table salt</p>
         </div>
+      </details>
+
+
+      <details class="card acc" open>
+        <summary><h2 id="guideH">Make it step by step</h2></summary>
+        <p class="card-sub" id="guideSub">Tap Next and watch — like a little movie. Ten easy steps.</p>
+        <div class="guide-scene" id="guideScene" data-step="1">
+          <svg viewBox="0 0 360 238" aria-hidden="true">
+            <ellipse cx="180" cy="226" rx="86" ry="9" fill="rgba(23,54,93,.12)"/>
+            <!-- fridge (step 10) -->
+            <g class="g g-fridge">
+              <rect x="104" y="18" width="152" height="208" rx="14" fill="rgba(205,238,250,.45)" stroke="#7fb8d4" stroke-width="4"/>
+              <path d="M104,74 L256,74" stroke="#7fb8d4" stroke-width="4"/>
+              <rect x="238" y="34" width="7" height="28" rx="3.5" fill="#7fb8d4"/>
+              <rect x="238" y="86" width="7" height="34" rx="3.5" fill="#7fb8d4"/>
+              <g stroke="#5aa9e6" stroke-width="3.4" stroke-linecap="round">
+                <path class="snow" d="M128,40 L128,58 M120,45 L136,53 M136,45 L120,53"/>
+                <path class="snow" d="M226,120 L226,138 M218,125 L234,133 M234,125 L218,133"/>
+              </g>
+            </g>
+            <!-- wash (step 1): bowl + cucumbers + droplets -->
+            <g class="g g-wash">
+              <g class="wash-cuke">
+                <rect x="118" y="118" width="26" height="72" rx="13" fill="#5da83c" transform="rotate(-16 131 154)"/>
+                <rect x="168" y="112" width="26" height="78" rx="13" fill="#74bc4a"/>
+                <rect x="214" y="120" width="26" height="70" rx="13" fill="#4c9433" transform="rotate(15 227 155)"/>
+              </g>
+              <path d="M96,168 L264,168 C258,204 228,220 180,220 C132,220 102,204 96,168 Z" fill="rgba(110,190,235,.55)" stroke="rgba(90,160,200,.9)" stroke-width="3.5"/>
+              <g fill="#5aa9e6">
+                <path class="drop" d="M140,74 C134,86 134,94 140,96 C146,94 146,86 140,74Z"/>
+                <path class="drop d2" d="M182,66 C176,78 176,86 182,88 C188,86 188,78 182,66Z"/>
+                <path class="drop d3" d="M222,76 C216,88 216,96 222,98 C228,96 228,88 222,76Z"/>
+              </g>
+            </g>
+            <!-- spices falling in (step 2) -->
+            <g class="g g-spices">
+              <g class="spice-fall"><ellipse cx="164" cy="66" rx="9" ry="13" fill="#f4ead2" stroke="#c9b183" stroke-width="2.5"/><path d="M164,54 L164,46" stroke="#8a9a5b" stroke-width="3" stroke-linecap="round"/></g>
+              <g class="spice-fall f2"><ellipse cx="192" cy="60" rx="9" ry="13" fill="#f4ead2" stroke="#c9b183" stroke-width="2.5"/><path d="M192,48 L192,40" stroke="#8a9a5b" stroke-width="3" stroke-linecap="round"/></g>
+              <g class="spice-fall f3" fill="#6b4a2a"><circle cx="176" cy="58" r="4"/><circle cx="186" cy="70" r="3.4"/><circle cx="168" cy="74" r="3.4"/></g>
+              <ellipse cx="180" cy="206" rx="30" ry="8" fill="#e8dcc0"/>
+            </g>
+            <!-- cucumbers packed in jar -->
+            <g class="g g-pack">
+              <rect x="140" y="118" width="25" height="92" rx="12.5" fill="#5da83c" transform="rotate(-4 152 164)"/>
+              <rect x="168" y="110" width="25" height="100" rx="12.5" fill="#74bc4a"/>
+              <rect x="196" y="120" width="25" height="90" rx="12.5" fill="#4c9433" transform="rotate(4 208 165)"/>
+              <g fill="#3d7a26" opacity=".55"><circle cx="152" cy="140" r="2.6"/><circle cx="180" cy="134" r="2.6"/><circle cx="208" cy="142" r="2.6"/><circle cx="180" cy="176" r="2.6"/></g>
+            </g>
+            <!-- brine water -->
+            <g class="g g-water">
+              <rect x="132" y="104" width="96" height="108" fill="rgba(150,210,160,.45)"/>
+              <ellipse cx="180" cy="104" rx="48" ry="6" fill="rgba(210,240,200,.9)"/>
+            </g>
+            <!-- jar outline (always) -->
+            <path d="M148,66 L212,66 L212,80 C212,92 228,96 228,110 L228,198 C228,212 218,218 204,218 L156,218 C142,218 132,212 132,198 L132,110 C132,96 148,92 148,80 Z"
+                  fill="none" stroke="rgba(110,165,150,.9)" stroke-width="4.5"/>
+            <rect x="140" y="122" width="8" height="70" rx="4" fill="rgba(255,255,255,.6)"/>
+            <!-- mix salt water (step 4): jug + spoon + swirl -->
+            <g class="g g-mix">
+              <path d="M52,96 L128,96 L120,196 C119,208 112,214 100,214 L80,214 C68,214 61,208 60,196 Z"
+                    fill="rgba(215,242,252,.8)" stroke="rgba(90,160,200,.95)" stroke-width="3.5"/>
+              <path d="M56,128 L124,128 L120,196 C119,208 112,214 100,214 L80,214 C68,214 61,208 60,196 Z" fill="rgba(110,190,235,.6)"/>
+              <g class="swirl" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85">
+                <path d="M72,158 A20,12 0 0 1 108,158"/><path d="M108,176 A20,12 0 0 1 72,176"/>
+              </g>
+              <g class="salt-fall" fill="#ffffff"><circle cx="90" cy="74" r="3.6"/><circle cx="100" cy="84" r="3"/><circle cx="82" cy="86" r="3"/></g>
+              <path d="M118,44 L96,78" stroke="#9fb2bd" stroke-width="7" stroke-linecap="round"/>
+              <ellipse cx="92" cy="84" rx="13" ry="8" fill="#e8f1f5" stroke="#9fb2bd" stroke-width="2.5" transform="rotate(-38 92 84)"/>
+            </g>
+            <!-- pour (step 5) -->
+            <g class="g g-pour">
+              <path class="pour-stream" d="M122,64 C146,56 166,60 178,76" fill="none" stroke="#5aa9e6" stroke-width="7" stroke-linecap="round"/>
+              <g class="g-pour-jug">
+                <path d="M30,44 L112,44 L102,116 C101,126 94,132 84,132 L58,132 C48,132 41,126 40,116 Z"
+                      fill="rgba(215,242,252,.8)" stroke="rgba(90,160,200,.95)" stroke-width="3.5"/>
+                <path d="M34,68 L108,68 L102,116 C101,126 94,132 84,132 L58,132 C48,132 41,126 40,116 Z" fill="rgba(110,190,235,.65)"/>
+                <path d="M30,58 C12,58 10,84 18,96 C24,104 34,104 40,102" fill="none" stroke="rgba(90,160,200,.95)" stroke-width="6" stroke-linecap="round"/>
+              </g>
+            </g>
+            <!-- weight (steps 6-8, 10) -->
+            <g class="g g-weight">
+              <ellipse cx="180" cy="100" rx="44" ry="9" fill="rgba(238,250,246,.95)" stroke="rgba(110,165,155,.95)" stroke-width="3"/>
+              <rect x="168" y="84" width="24" height="13" rx="6.5" fill="rgba(214,238,232,.95)" stroke="rgba(110,165,155,.95)" stroke-width="3"/>
+            </g>
+            <!-- airlock lid (steps 7-8) -->
+            <g class="g g-airlock">
+              <rect x="140" y="40" width="80" height="28" rx="8" fill="#8fd0c2" stroke="#4d9a89" stroke-width="2.5"/>
+              <path d="M164,40 L164,16 C164,6 172,0 180,0 C188,0 196,6 196,16 L196,40 C196,46 164,46 164,40 Z"
+                    fill="rgba(205,238,250,.55)" stroke="rgba(90,160,200,.95)" stroke-width="3" transform="translate(0,4)"/>
+              <path d="M167,36 L167,24 L193,24 L193,36 C193,40 167,40 167,36 Z" fill="rgba(110,190,235,.65)"/>
+              <g fill="rgba(255,255,255,.95)">
+                <circle class="air-b" cx="174" cy="34" r="3.6"/>
+                <circle class="air-b b2" cx="186" cy="36" r="3"/>
+                <circle class="air-b b3" cx="180" cy="32" r="4.2"/>
+              </g>
+            </g>
+            <!-- clock (step 8) -->
+            <g class="g g-clock">
+              <circle cx="292" cy="70" r="34" fill="#ffffff" stroke="#f2b63c" stroke-width="5"/>
+              <g stroke="#17365d" stroke-width="4" stroke-linecap="round">
+                <path d="M292,70 L292,48"/>
+                <path class="clock-hand" d="M292,70 L292,46" stroke="#1f9d55"/>
+              </g>
+              <circle cx="292" cy="70" r="5" fill="#17365d"/>
+              <text x="292" y="126" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="17" fill="#147a3e" id="guideDayLabel">DAY 4</text>
+            </g>
+            <!-- taste with clean fork (step 9) -->
+            <g class="g g-taste">
+              <g class="g-fork">
+                <path d="M180,58 C196,58 199,82 197,104 C195,126 188,140 180,140 C172,140 165,126 163,104 C161,82 164,58 180,58 Z"
+                      fill="#5da83c" stroke="#3d7a26" stroke-width="3"/>
+                <path d="M180,68 C190,68 192,86 191,104 C190,120 186,130 180,130 C174,130 170,120 169,104 C168,86 170,68 180,68 Z" fill="#a8d97a"/>
+                <path d="M190,54 L252,-6" stroke="#9fb2bd" stroke-width="11" stroke-linecap="round" transform="translate(0,10)"/>
+                <g stroke="#c3d2da" stroke-width="4.5" stroke-linecap="round">
+                  <path d="M166,52 L166,84"/><path d="M176,52 L176,88"/><path d="M186,52 L186,88"/><path d="M196,52 L196,84"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <h3 class="guide-step-title" id="guideStepTitle"></h3>
+        <p class="guide-step-text" id="guideStepText"></p>
+        <div class="guide-dots" id="guideDots" aria-hidden="true"></div>
+        <div class="guide-nav">
+          <button class="btn btn-ghost" id="guideBack" type="button">← Back</button>
+          <button class="guide-play" id="guidePlay" type="button" aria-label="Play">▶</button>
+          <button class="btn btn-primary" id="guideNext" type="button">Next →</button>
+        </div>
+      </details>
+
+      <details class="card acc" open>
+        <summary><h2 id="tasteDaysH">Taste days</h2></summary>
+        <p class="card-sub" id="tasteDaysSub">Room temperature, cucumbers under the brine. Warmer kitchen = a little faster.</p>
+        <ul class="timeline" id="timeline"></ul>
       </details>
 
       <details class="card acc" open>
@@ -778,7 +1062,7 @@
     startNow:"Start a jar now", toggleEarlier:"I started earlier", earlierLabel:"When did this jar go in?", setEarlier:"Set this jar",
     addJar:"+ Another jar", removeJar:"Remove this jar", clearAll:"Clear all jars", clearAgain:"Tap again to clear all jars & taste",
     tasteDaysH:"Taste days", tasteDaysSub:"Room temperature, cucumbers under the brine. Warmer kitchen = a little faster.",
-    saltH:"Salt brine, no guessing", saltSub:"Slide to your water. Classic 3.5% is the sweet spot for cucumbers.", waterLabel:"Water",
+    saltH:"Salt brine, no guessing", saltSub:"Any jar size works — tap − or +, slide, or tap the cups and watch them pour in. Classic 3.5% is the sweet spot for cucumbers.", waterLabel:"Water",
     strength:["Light · 3%","Classic · 3.5%","Strong · 5%"],
     recipesH:"Two jars worth making", recipesSub:"Salt, water, patience. Always taste with a clean fork — never fingers in the jar.",
     tipsH:"Good signs & stop signs",
@@ -808,10 +1092,24 @@
     nextNext:"Next: <span>{what}</span> — in {dur} ({date})",
     nextDone:"This jar is done fermenting — <span>into the fridge</span> and enjoy it first.",
     startedHint:"{jar} started {when}. Saved on this device until you clear it.",
-    waterOut:"{l} L · about {c} cups", saltGrams:"{g} g salt",
+    waterOut:"{l} L · {c} cups", saltGrams:"{g} g salt",
     saltSpoons:"about {t} tablespoon{s} of table salt, dissolved in the water",
     durNow:"now", durDay:"day", durDays:"days", durHr:"hr", durMin:"min",
     ariaStage:"Your pickle jar", ariaTabs:"Your jars", ariaPreview:"Preview pickle day", ariaWater:"Liters of water",
+    cupOne:"cup", cupMany:"cups", ariaLess:"Less water", ariaMore:"More water", ariaCups:"Cups of water", ariaCup:"{n} cups of water",
+    guideH:"Make it step by step", guideSub:"Tap Next and watch — like a little movie. Ten easy steps.",
+    guideBack:"← Back", guideNext:"Next →", guideRestart:"Start again ↺", guidePlay:"Play the steps", guidePause:"Pause", guideDay:"DAY 4",
+    guideSteps:[
+      {t:"1 · Wash the vegetables",d:"Rinse the cucumbers and vegetables well. Trim the blossom end off each cucumber."},
+      {t:"2 · All the vegetables go in",d:"Pack the cucumbers and all the vegetables into the jar, standing up and snug, so nothing floats around."},
+      {t:"3 · Then the spices",d:"Garlic, dill, mustard seeds and peppercorns go in on top of the vegetables."},
+      {t:"4 · Mix the salt water",d:"Use the calculator above — your exact jar size, in liters or cups. Classic 3.5% salt, dissolved in the water."},
+      {t:"5 · Pour the brine over",d:"Pour slowly, cup by cup — glug, glug, glug — until everything is covered."},
+      {t:"6 · Weight on top",d:"Set the weight on top so everything stays under the brine. Nothing poking out."},
+      {t:"7 · Close with the airlock",d:"Fill the airlock to its line with water and close the lid tight."},
+      {t:"8 · Wait & watch the bubbles",d:"Room temperature. Bubbles in the airlock mean it's working. First taste on day 4–5."},
+      {t:"9 · Taste with a clean fork",d:"Day 4: open the jar, lift a sample with a clean fork — never fingers. Ready, or not yet?"},
+      {t:"10 · Into the fridge",d:"When it tastes right, fridge it to hold the crunch. And save a little turşu suyu for yourself!"}],
     stages:[
       {until:1,name:"Fresh & salty",sub:"FRESH",desc:"Just went in. The salt is pulling water out of the cucumbers and the good bacteria are waking up. Weight on, airlock filled — now let it sit."},
       {until:3,name:"Waking up",sub:"BUBBLES",desc:"Bubbles should start moving in the airlock and the brine may turn a little cloudy. That's fermentation starting — a very good sign."},
@@ -852,7 +1150,7 @@
     startNow:"Şimdi bir kavanoz başlat", toggleEarlier:"Daha önce başladım", earlierLabel:"Bu kavanoz ne zaman kuruldu?", setEarlier:"Bu kavanozu ayarla",
     addJar:"+ Bir kavanoz daha", removeJar:"Bu kavanozu kaldır", clearAll:"Tüm kavanozları temizle", clearAgain:"Tüm kavanozları ve tadımı temizlemek için tekrar dokun",
     tasteDaysH:"Tadım günleri", tasteDaysSub:"Oda sıcaklığı, salatalıklar salamuranın altında. Mutfak daha sıcaksa biraz daha hızlı olur.",
-    saltH:"Tuzlu salamura, tahmin yok", saltSub:"Suyuna göre kaydır. Klasik %3,5 salatalık için tam kıvamıdır.", waterLabel:"Su",
+    saltH:"Tuzlu salamura, tahmin yok", saltSub:"Her kavanoz boyutu olur — − veya + düğmesine dokun, kaydır ya da bardaklara dokun ve dökülüşlerini izle. Klasik %3,5 salatalık için tam kıvamıdır.", waterLabel:"Su",
     strength:["Hafif · %3","Klasik · %3,5","Güçlü · %5"],
     recipesH:"Yapmaya değer iki kavanoz", recipesSub:"Tuz, su, sabır. Her zaman temiz bir çatalla tat — kavanoza asla parmak sokma.",
     tipsH:"İyi işaretler ve dur işaretleri",
@@ -882,10 +1180,24 @@
     nextNext:"Sıradaki: <span>{what}</span> — {dur} sonra ({date})",
     nextDone:"Bu kavanozun fermantasyonu bitti — <span>buzdolabına kaldır</span> ve ilk onu ye.",
     startedHint:"{jar} {when} tarihinde başladı. Temizleyene kadar bu cihazda saklanır.",
-    waterOut:"{l} L · yaklaşık {c} bardak", saltGrams:"{g} g tuz",
+    waterOut:"{l} L · {c} bardak", saltGrams:"{g} g tuz",
     saltSpoons:"yaklaşık {t} yemek kaşığı sofra tuzu, suda eritilmiş",
     durNow:"şimdi", durDay:"gün", durDays:"gün", durHr:"sa", durMin:"dk",
     ariaStage:"Turşu kavanozun", ariaTabs:"Kavanozların", ariaPreview:"Turşu gününü önizle", ariaWater:"Litre su",
+    cupOne:"bardak", cupMany:"bardak", ariaLess:"Daha az su", ariaMore:"Daha çok su", ariaCups:"Bardak su", ariaCup:"{n} bardak su",
+    guideH:"Adım adım yap", guideSub:"İleri düğmesine dokun ve izle — küçük bir film gibi. On kolay adım.",
+    guideBack:"← Geri", guideNext:"İleri →", guideRestart:"Baştan başla ↺", guidePlay:"Adımları oynat", guidePause:"Duraklat", guideDay:"GÜN 4",
+    guideSteps:[
+      {t:"1 · Sebzeleri yıka",d:"Salatalıkları ve sebzeleri iyice yıka. Her salatalığın çiçek ucunu kes."},
+      {t:"2 · Bütün sebzeler girer",d:"Salatalıkları ve bütün sebzeleri kavanoza dik ve sıkıca yerleştir, hiçbir şey yüzmesin."},
+      {t:"3 · Sonra baharatlar",d:"Sarımsak, dereotu, hardal tohumu ve karabiber sebzelerin üstüne girer."},
+      {t:"4 · Tuzlu suyu karıştır",d:"Yukarıdaki hesaplayıcıyı kullan — tam kavanoz boyutun, litre ya da bardak olarak. Klasik %3,5 tuz, suda eritilmiş."},
+      {t:"5 · Salamurayı üstüne dök",d:"Yavaş yavaş, bardak bardak dök — glug, glug, glug — her şey kapanana kadar."},
+      {t:"6 · Ağırlık üstüne",d:"Her şey salamuranın altında kalsın diye ağırlığı üstüne koy. Hiçbir şey dışarı çıkmasın."},
+      {t:"7 · Hava kilidiyle kapat",d:"Hava kilidini çizgisine kadar suyla doldur ve kapağı sıkıca kapat."},
+      {t:"8 · Bekle ve kabarcıkları izle",d:"Oda sıcaklığı. Hava kilidindeki kabarcıklar çalıştığını gösterir. İlk tadım gün 4–5'te."},
+      {t:"9 · Temiz çatalla tat",d:"Gün 4: kavanozu aç, temiz bir çatalla bir örnek kaldır — asla parmakla değil. Hazır mı, henüz değil mi?"},
+      {t:"10 · Buzdolabına",d:"Tadı doğru olduğunda kıtırlığı korumak için buzdolabına kaldır. Kendine de bir küçük turşu suyu ayır!"}],
     stages:[
       {until:1,name:"Taze ve tuzlu",sub:"TAZE",desc:"Daha yeni kuruldu. Tuz salatalıklardan su çekiyor ve iyi bakteriler uyanıyor. Ağırlık üstünde, hava kilidi dolu — şimdi beklemeye bırak."},
       {until:3,name:"Uyanıyor",sub:"KABARCIKLAR",desc:"Hava kilidinde kabarcıklar hareket etmeye başlamalı ve salamura biraz bulanıklaşabilir. Bu, fermantasyonun başladığı anlamına gelir — çok iyi bir işaret."},
@@ -926,7 +1238,7 @@
     startNow:"התחילו צנצנת עכשיו", toggleEarlier:"התחלתי מוקדם יותר", earlierLabel:"מתי הצנצנת הזו נכנסה?", setEarlier:"קבעו את הצנצנת הזו",
     addJar:"+ עוד צנצנת", removeJar:"הסירו את הצנצנת הזו", clearAll:"נקו את כל הצנצנות", clearAgain:"הקישו שוב כדי לנקות את כל הצנצנות והטעימה",
     tasteDaysH:"ימי טעימה", tasteDaysSub:"טמפרטורת החדר, מלפפונים מתחת למי המלח. מטבח חם יותר = מעט מהר יותר.",
-    saltH:"מי מלח, בלי ניחושים", saltSub:"החליקו לכמות המים שלכם. 3.5% קלאסי הוא הנקודה המתוקה למלפפונים.", waterLabel:"מים",
+    saltH:"מי מלח, בלי ניחושים", saltSub:"כל גודל צנצנת עובד — הקישו על − או +, החליקו, או הקישו על הכוסות וצפו בהן נמזגות פנימה. 3.5% קלאסי הוא הנקודה המתוקה למלפפונים.", waterLabel:"מים",
     strength:["קל · 3%","קלאסי · 3.5%","חזק · 5%"],
     recipesH:"שתי צנצנות ששווה להכין", recipesSub:"מלח, מים, סבלנות. תמיד טועמים במזלג נקי — אף פעם לא אצבעות בצנצנת.",
     tipsH:"סימנים טובים וסימני עצירה",
@@ -956,10 +1268,24 @@
     nextNext:"הבא: <span>{what}</span> — בעוד {dur} ({date})",
     nextDone:"הצנצנת הזו סיימה לתסוס — <span>למקרר</span> ותיהנו ממנה ראשונה.",
     startedHint:"{jar} התחילה ב־{when}. נשמר במכשיר הזה עד שתנקו.",
-    waterOut:"{l} ליטר · כ־{c} כוסות", saltGrams:"{g} גרם מלח",
+    waterOut:"{l} ליטר · {c} כוסות", saltGrams:"{g} גרם מלח",
     saltSpoons:"כ־{t} כפות מלח שולחן, מומסות במים",
     durNow:"עכשיו", durDay:"יום", durDays:"ימים", durHr:"שעות", durMin:"דקות",
     ariaStage:"צנצנת החמוצים שלכם", ariaTabs:"הצנצנות שלכם", ariaPreview:"תצוגה מקדימה של יום החמוצים", ariaWater:"ליטרים של מים",
+    cupOne:"כוס", cupMany:"כוסות", ariaLess:"פחות מים", ariaMore:"עוד מים", ariaCups:"כוסות מים", ariaCup:"{n} כוסות מים",
+    guideH:"מכינים צעד אחר צעד", guideSub:"הקישו על הבא וצפו — כמו סרט קטן. עשרה צעדים קלים.",
+    guideBack:"חזרה →", guideNext:"← הבא", guideRestart:"להתחיל מחדש ↺", guidePlay:"נגנו את הצעדים", guidePause:"השהיה", guideDay:"יום 4",
+    guideSteps:[
+      {t:"1 · שוטפים את הירקות",d:"שטפו היטב את המלפפונים והירקות. חתכו את קצה הפריחה של כל מלפפון."},
+      {t:"2 · כל הירקות נכנסים",d:"סדרו את המלפפונים וכל הירקות בצנצנת, בעמידה ובצפיפות, כדי ששום דבר לא יצוף."},
+      {t:"3 · אחר כך התבלינים",d:"שום, שמיר, זרעי חרדל וגרגירי פלפל נכנסים מעל הירקות."},
+      {t:"4 · מערבבים את מי המלח",d:"השתמשו במחשבון למעלה — בדיוק גודל הצנצנת שלכם, בליטרים או בכוסות. 3.5% מלח קלאסי, מומס במים."},
+      {t:"5 · מוזגים את מי המלח מעל",d:"מזגו לאט, כוס אחר כוס — גלוג, גלוג, גלוג — עד שהכול מכוסה."},
+      {t:"6 · משקולת מעל",d:"שימו את המשקולת מעל כדי שהכול יישאר מתחת למי המלח. שום דבר לא מבצבץ החוצה."},
+      {t:"7 · סוגרים עם הנשם",d:"מלאו את הנשם במים עד הקו וסגרו את המכסה היטב."},
+      {t:"8 · מחכים וצופים בבועות",d:"טמפרטורת החדר. בועות בנשם אומרות שזה עובד. טעימה ראשונה ביום 4–5."},
+      {t:"9 · טועמים במזלג נקי",d:"יום 4: פתחו את הצנצנת, הרימו דוגמה במזלג נקי — אף פעם לא באצבעות. מוכן, או עדיין לא?"},
+      {t:"10 · למקרר",d:"כשהטעם נכון, הכניסו למקרר כדי לשמור על הפריכות. ושמרו לעצמכם מעט מי טורשו!"}],
     stages:[
       {until:1,name:"טרי ומלוח",sub:"טרי",desc:"רק נכנס. המלח מוציא מים מהמלפפונים והחיידקים הטובים מתעוררים. המשקולת מעל, הנשם מלא — עכשיו תנו לזה לנוח."},
       {until:3,name:"מתעורר",sub:"בועות",desc:"בועות אמורות להתחיל לזוז בנשם ומי המלח עלולים להתעכר מעט. זו תחילת התסיסה — סימן טוב מאוד."},
@@ -1315,24 +1641,154 @@
     jars=[{name:"Jar 1",start:Date.now()}]; current=0; previewDay=null; resetJarAnim(); render();
   });
 
+  /* ----- Salt calculator: any jar size, liters or cups -----
+     Slider and − / + move in fine 0.05 L steps (in between 1.00 and
+     1.25 is easy now); tapping a numbered cup sets exactly that many
+     cups (5 cups = 1.18 L). Every change pours: the measuring cup
+     tips, glug-glug bubbles rise, the counter counts the cups and
+     the water level in the jar rises to match. */
   var pct=3.5;
-  function calc(){
-    var liters=parseFloat($("waterRange").value);
-    var litersStr=liters.toFixed(2).replace(/0+$/,"").replace(/\.$/,".0");
-    if(lang==="tr") litersStr=litersStr.replace(".",",");
-    $("waterOut").textContent=T("waterOut",{l:litersStr,c:(liters*4.227).toFixed(1)});
+  var CUP_L=0.236588; /* one US cup in liters */
+  var waterLiters=1;
+  var shownCups=waterLiters/CUP_L;
+  var countRaf=null, pourTimer=null;
+  var reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pipBtns=[];
+  (function buildPips(){
+    var box=$("cupPips");
+    for(var n=1;n<=16;n++){
+      (function(n){
+        var b=document.createElement("button");
+        b.type="button"; b.className="pip"; b.setAttribute("data-cups",n);
+        b.innerHTML='<span class="pip-fill"></span><span class="pip-num">'+n+'</span>';
+        b.addEventListener("click",function(){ waterLiters=n*CUP_L; calc(true); });
+        box.appendChild(b); pipBtns.push(b);
+      })(n);
+    }
+  })();
+  function fmtNum(v,dec){
+    var str=v.toFixed(dec);
+    if(lang==="tr") str=str.replace(".",",");
+    return str;
+  }
+  function fmtCups(c){
+    return (Math.abs(c-Math.round(c))<0.04) ? String(Math.round(c)) : fmtNum(c,1);
+  }
+  function setCounter(c){
+    var word=(Math.abs(c-1)<0.05)?T("cupOne"):T("cupMany");
+    $("cupCounter").innerHTML=fmtCups(c)+" <small>"+word+"</small>";
+  }
+  function calc(animate){
+    var liters=waterLiters;
+    var cups=liters/CUP_L;
+    $("waterRange").value=liters;
+    $("waterOut").textContent=T("waterOut",{l:fmtNum(liters,2),c:fmtCups(cups)});
     var grams=Math.round(liters*1000*pct/100);
     $("saltGrams").textContent=T("saltGrams",{g:grams});
     var tbsp=grams/18;
     var tbspVal=(tbsp<1?tbsp.toFixed(1):String(Math.round(tbsp*2)/2));
     if(lang==="tr") tbspVal=tbspVal.replace(".",",");
     $("saltSpoons").textContent=T("saltSpoons",{t:tbspVal,s:(tbsp>1.25?"s":"")});
+    /* jar water level rises with the amount */
+    var frac=0.14+(Math.min(4,Math.max(0.25,liters))-0.25)/3.75*0.78;
+    var waterH=Math.round(frac*118), waterY=172-waterH;
+    $("jarWater").setAttribute("y",waterY);
+    $("jarWater").setAttribute("height",waterH);
+    $("jarSurface").setAttribute("cy",waterY);
+    /* numbered cups fill up, partial cup included */
+    pipBtns.forEach(function(b,i){
+      var fill=Math.min(1,Math.max(0,cups-i));
+      b.querySelector(".pip-fill").style.height=(fill*100)+"%";
+      b.classList.toggle("full",fill>0.55);
+      b.classList.toggle("picked",Math.abs(cups-(i+1))<0.03);
+    });
+    /* the pour: cup tips, glug bubbles, counter counts 1, 2, 3... */
+    if(countRaf) cancelAnimationFrame(countRaf);
+    if(animate && !reduceMotion){
+      var scene=$("pourScene");
+      scene.classList.add("pouring");
+      clearTimeout(pourTimer);
+      pourTimer=setTimeout(function(){scene.classList.remove("pouring");},780);
+      var from=shownCups, to=cups, startT=null, lastWhole=Math.floor(from);
+      var tick=function(ts){
+        if(!startT) startT=ts;
+        var k=Math.min(1,(ts-startT)/650);
+        var eased=1-Math.pow(1-k,3);
+        var val=from+(to-from)*eased;
+        setCounter(val);
+        var whole=Math.floor(val);
+        if(whole!==lastWhole){
+          lastWhole=whole;
+          var counter=$("cupCounter");
+          counter.classList.remove("pop"); void counter.offsetWidth; counter.classList.add("pop");
+        }
+        if(k<1) countRaf=requestAnimationFrame(tick);
+        else { shownCups=to; setCounter(to); }
+      };
+      countRaf=requestAnimationFrame(tick);
+    }else{
+      shownCups=cups; setCounter(cups);
+    }
   }
-  $("waterRange").addEventListener("input",calc);
+  $("waterRange").addEventListener("input",function(){
+    waterLiters=parseFloat(this.value); calc(true);
+  });
+  $("waterMinus").addEventListener("click",function(){
+    waterLiters=Math.max(0.25,Math.round((waterLiters-0.05)*1000)/1000); calc(true);
+  });
+  $("waterPlus").addEventListener("click",function(){
+    waterLiters=Math.min(4,Math.round((waterLiters+0.05)*1000)/1000); calc(true);
+  });
+
+  /* ----- Step-by-step making guide: tap through, or press play ----- */
+  var guideStep=0, guideTimer=null;
+  var guideDotsBox=$("guideDots");
+  for(var gd=0;gd<10;gd++) guideDotsBox.appendChild(document.createElement("span"));
+  function stopGuidePlay(){
+    if(guideTimer){ clearInterval(guideTimer); guideTimer=null; }
+    $("guidePlay").textContent="▶";
+    $("guidePlay").setAttribute("aria-label",T("guidePlay"));
+  }
+  function renderGuide(){
+    var steps=L[lang].guideSteps;
+    guideStep=Math.min(steps.length-1,Math.max(0,guideStep));
+    $("guideScene").setAttribute("data-step",guideStep+1);
+    $("guideStepTitle").textContent=steps[guideStep].t;
+    $("guideStepText").textContent=steps[guideStep].d;
+    $("guideDayLabel").textContent=T("guideDay");
+    var dots=guideDotsBox.children;
+    for(var i=0;i<dots.length;i++) dots[i].classList.toggle("on",i===guideStep);
+    $("guideBack").textContent=T("guideBack");
+    $("guideBack").disabled=(guideStep===0);
+    $("guideBack").style.opacity=(guideStep===0)?".45":"1";
+    $("guideNext").textContent=(guideStep===steps.length-1)?T("guideRestart"):T("guideNext");
+    if(!guideTimer) $("guidePlay").setAttribute("aria-label",T("guidePlay"));
+  }
+  $("guideNext").addEventListener("click",function(){
+    stopGuidePlay();
+    guideStep=(guideStep>=L[lang].guideSteps.length-1)?0:guideStep+1;
+    renderGuide();
+  });
+  $("guideBack").addEventListener("click",function(){
+    stopGuidePlay();
+    if(guideStep>0) guideStep--;
+    renderGuide();
+  });
+  $("guidePlay").addEventListener("click",function(){
+    if(guideTimer){ stopGuidePlay(); return; }
+    if(guideStep>=L[lang].guideSteps.length-1) guideStep=0;
+    renderGuide();
+    this.textContent="⏸";
+    this.setAttribute("aria-label",T("guidePause"));
+    guideTimer=setInterval(function(){
+      if(guideStep>=L[lang].guideSteps.length-1){ stopGuidePlay(); return; }
+      guideStep++; renderGuide();
+    },3000);
+  });
   document.querySelectorAll("#strengthRow button").forEach(function(btn){
     btn.addEventListener("click",function(){
       document.querySelectorAll("#strengthRow button").forEach(function(b){b.classList.remove("picked");});
-      btn.classList.add("picked"); pct=parseFloat(btn.getAttribute("data-pct")); calc();
+      btn.classList.add("picked"); pct=parseFloat(btn.getAttribute("data-pct")); calc(false);
     });
   });
 
@@ -1350,7 +1806,7 @@
     });
     $("mainTitle").innerHTML=T("mainTitle");
     ["subText","previewLabel","previewNote","backToday","startNow","toggleEarlier","earlierLabel","setEarlier",
-     "addJar","removeJar","tasteDaysH","tasteDaysSub","saltH","saltSub","waterLabel","recipesH","recipesSub",
+     "addJar","removeJar","tasteDaysH","tasteDaysSub","saltH","saltSub","waterLabel","guideH","guideSub","recipesH","recipesSub",
      "tipsH","footerNote","credit"].forEach(function(id){ $(id).textContent=T(id==="subText"?"sub":id); });
     if(!clearArmed) $("clearAll").textContent=T("clearAll");
     var marks=document.querySelectorAll(".marks span");
@@ -1384,7 +1840,11 @@
     $("jarTabs").setAttribute("aria-label",T("ariaTabs"));
     $("previewRange").setAttribute("aria-label",T("ariaPreview"));
     $("waterRange").setAttribute("aria-label",T("ariaWater"));
-    render(); calc();
+    $("waterMinus").setAttribute("aria-label",T("ariaLess"));
+    $("waterPlus").setAttribute("aria-label",T("ariaMore"));
+    $("cupPips").setAttribute("aria-label",T("ariaCups"));
+    pipBtns.forEach(function(b,i){ b.setAttribute("aria-label",T("ariaCup",{n:i+1})); });
+    render(); calc(false); renderGuide();
   }
   document.querySelectorAll(".lang-btn").forEach(function(b){
     b.addEventListener("click",function(){ applyLang(b.getAttribute("data-lang")); });
