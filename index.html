@@ -369,6 +369,16 @@
   .lang-bar{display:flex;gap:8px;justify-content:center;max-width:620px;margin:2px auto 14px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 10px 24px rgba(23,54,93,.10)}
   .lang-btn{flex:1;border:none;background:transparent;border-radius:999px;padding:12px 8px;font-family:"Baloo 2",cursive;font-size:1.3rem;line-height:1.1;color:var(--navy2);min-height:56px}
   .lang-btn.active{background:var(--green);color:#fff;box-shadow:0 8px 18px rgba(31,157,85,.35)}
+  .top-bar{display:flex;gap:8px;justify-content:center;align-items:stretch;max-width:760px;margin:2px auto 14px}
+  .top-bar .lang-bar{flex:1 1 auto;margin:0;max-width:none}
+  .sound-btn{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:#fff;border:2px solid var(--line);
+    border-radius:999px;padding:8px 18px;font-family:"Baloo 2",cursive;font-size:1.08rem;line-height:1.1;color:var(--navy2);
+    min-height:56px;box-shadow:0 10px 24px rgba(23,54,93,.10);white-space:nowrap}
+  .sound-btn svg{width:22px;height:22px;flex:0 0 22px}
+  .sound-btn .waves{opacity:1;transition:opacity .2s ease}
+  .sound-btn.off{color:var(--muted)}
+  .sound-btn.off .waves{opacity:.18}
+  .sound-btn:active{transform:scale(.97)}
   [dir="rtl"] .recipe ul,[dir="rtl"] .recipe ol{padding-left:0;padding-right:22px}
   [dir="rtl"] .t-date,[dir="rtl"] .calc-grid output{text-align:left}
   [dir="rtl"] .verdict-result,[dir="rtl"] .taste-history{text-align:right}
@@ -484,6 +494,9 @@
     .wrap{padding-top:6px}
     .lang-bar{margin-bottom:5px;padding:3px}
     .lang-btn{min-height:40px}
+    .top-bar{margin:0 auto 5px;gap:6px}
+    .sound-btn{min-height:44px;padding:6px 12px;font-size:.95rem;gap:5px}
+    .sound-btn svg{width:19px;height:19px;flex-basis:19px}
     h1{font-size:1.38rem}
     .sub{display:none}
     .layout{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:5px}
@@ -539,11 +552,17 @@
 </head>
 <body>
 <div class="wrap">
-  <nav class="lang-bar" aria-label="Language / Dil / שפה">
-    <button class="lang-btn" type="button" data-lang="en">EN</button>
-    <button class="lang-btn" type="button" data-lang="tr">Türkçe</button>
-    <button class="lang-btn" type="button" data-lang="he">עברית</button>
-  </nav>
+  <div class="top-bar">
+    <nav class="lang-bar" aria-label="Language / Dil / שפה">
+      <button class="lang-btn" type="button" data-lang="en">EN</button>
+      <button class="lang-btn" type="button" data-lang="tr">Türkçe</button>
+      <button class="lang-btn" type="button" data-lang="he">עברית</button>
+    </nav>
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><g class="waves" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9.5c1.2 1.4 1.2 3.6 0 5"/><path d="M18.6 7c2.2 2.7 2.2 7.3 0 10"/></g></svg>
+      <span id="soundLabel">Sound on</span>
+    </button>
+  </div>
   <header>
     <h1 id="mainTitle">When is it ready <span class="accent">to taste?</span></h1>
     <p class="sub" id="subText">Start a jar and watch the airlock bubble. After 4–5 days, open it and taste a sample: is it ready? Sometimes yes, sometimes not yet — tap your answer and it's saved on the jar.</p>
@@ -1098,7 +1117,7 @@
     ariaStage:"Your pickle jar", ariaTabs:"Your jars", ariaPreview:"Preview pickle day", ariaWater:"Liters of water",
     cupOne:"cup", cupMany:"cups", ariaLess:"Less water", ariaMore:"More water", ariaCups:"Cups of water", ariaCup:"{n} cups of water",
     guideH:"Make it step by step", guideSub:"Tap Next and watch — like a little movie. Ten easy steps.",
-    guideBack:"← Back", guideNext:"Next →", guideRestart:"Start again ↺", guidePlay:"Play the steps", guidePause:"Pause", guideDay:"DAY 4",
+    guideBack:"← Back", guideNext:"Next →", guideRestart:"Start again ↺", guidePlay:"Play the steps", guidePause:"Pause", guideDay:"DAY 4", soundOn:"Sound on", soundOff:"Sound off",
     guideSteps:[
       {t:"1 · Wash the vegetables",d:"Rinse the cucumbers and vegetables well. Trim the blossom end off each cucumber."},
       {t:"2 · All the vegetables go in",d:"Pack the cucumbers and all the vegetables into the jar, standing up and snug, so nothing floats around."},
@@ -1186,7 +1205,7 @@
     ariaStage:"Turşu kavanozun", ariaTabs:"Kavanozların", ariaPreview:"Turşu gününü önizle", ariaWater:"Litre su",
     cupOne:"bardak", cupMany:"bardak", ariaLess:"Daha az su", ariaMore:"Daha çok su", ariaCups:"Bardak su", ariaCup:"{n} bardak su",
     guideH:"Adım adım yap", guideSub:"İleri düğmesine dokun ve izle — küçük bir film gibi. On kolay adım.",
-    guideBack:"← Geri", guideNext:"İleri →", guideRestart:"Baştan başla ↺", guidePlay:"Adımları oynat", guidePause:"Duraklat", guideDay:"GÜN 4",
+    guideBack:"← Geri", guideNext:"İleri →", guideRestart:"Baştan başla ↺", guidePlay:"Adımları oynat", guidePause:"Duraklat", guideDay:"GÜN 4", soundOn:"Ses açık", soundOff:"Ses kapalı",
     guideSteps:[
       {t:"1 · Sebzeleri yıka",d:"Salatalıkları ve sebzeleri iyice yıka. Her salatalığın çiçek ucunu kes."},
       {t:"2 · Bütün sebzeler girer",d:"Salatalıkları ve bütün sebzeleri kavanoza dik ve sıkıca yerleştir, hiçbir şey yüzmesin."},
@@ -1274,7 +1293,7 @@
     ariaStage:"צנצנת החמוצים שלכם", ariaTabs:"הצנצנות שלכם", ariaPreview:"תצוגה מקדימה של יום החמוצים", ariaWater:"ליטרים של מים",
     cupOne:"כוס", cupMany:"כוסות", ariaLess:"פחות מים", ariaMore:"עוד מים", ariaCups:"כוסות מים", ariaCup:"{n} כוסות מים",
     guideH:"מכינים צעד אחר צעד", guideSub:"הקישו על הבא וצפו — כמו סרט קטן. עשרה צעדים קלים.",
-    guideBack:"חזרה →", guideNext:"← הבא", guideRestart:"להתחיל מחדש ↺", guidePlay:"נגנו את הצעדים", guidePause:"השהיה", guideDay:"יום 4",
+    guideBack:"חזרה →", guideNext:"← הבא", guideRestart:"להתחיל מחדש ↺", guidePlay:"נגנו את הצעדים", guidePause:"השהיה", guideDay:"יום 4", soundOn:"צליל פועל", soundOff:"צליל כבוי",
     guideSteps:[
       {t:"1 · שוטפים את הירקות",d:"שטפו היטב את המלפפונים והירקות. חתכו את קצה הפריחה של כל מלפפון."},
       {t:"2 · כל הירקות נכנסים",d:"סדרו את המלפפונים וכל הירקות בצנצנת, בעמידה ובצפיפות, כדי ששום דבר לא יצוף."},
@@ -1326,6 +1345,244 @@
     var m = /(\d+)/.exec(jar.name||"");
     return T("jar") + " " + (m ? m[1] : "1");
   }
+
+
+  /* ================= Sound effects (synthesized, no audio files) =================
+     The cup pour is the Water Tracker's own drinking sound, copied exactly;
+     the rest are soft plops, pops and a gentle ding.
+     The AudioContext is only created/resumed inside a user tap or slide,
+     so nothing ever autoplays. Volume is gentle and comfortable — about
+     half as loud as before, still clearly audible on a phone speaker —
+     with a compressor so nothing clips. On iPhone we also ask for the "playback" audio
+     session, which keeps these sounds audible even with the silent
+     switch on (where Safari supports it). */
+  var soundOn = true;
+  try{ if(localStorage.getItem("pickle-timer-sound")==="off") soundOn=false; }catch(e){}
+  var audioCtx=null, masterGain=null, noiseBuf=null, pinkBuf=null;
+  function ensureAudio(){
+    if(!soundOn) return null;
+    try{
+      /* iPhone: "playback" session = sounds play out loud like a video,
+         not silenced by the ring/silent switch. Harmless elsewhere. */
+      try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+      if(!audioCtx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return null;
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.34; /* ~half the perceived loudness */
+        var comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value=-18; comp.knee.value=24; comp.ratio.value=8;
+        comp.attack.value=0.003; comp.release.value=0.18;
+        masterGain.connect(comp); comp.connect(audioCtx.destination);
+        noiseBuf = audioCtx.createBuffer(1, audioCtx.sampleRate, audioCtx.sampleRate);
+        var data = noiseBuf.getChannelData(0);
+        for(var i=0;i<data.length;i++) data[i] = Math.random()*2-1;
+        /* Pink (soft, water-like) noise, a few seconds long so a pour
+           never loops audibly. White noise alone sounds hissy and
+           electronic; pink is much closer to real water. */
+        pinkBuf = audioCtx.createBuffer(1, audioCtx.sampleRate*3, audioCtx.sampleRate);
+        var pd = pinkBuf.getChannelData(0);
+        var b0=0,b1=0,b2=0,peak=0;
+        for(var j=0;j<pd.length;j++){
+          var w=Math.random()*2-1;
+          b0=0.997*b0+0.029591*w; b1=0.985*b1+0.032534*w; b2=0.95*b2+0.048056*w;
+          pd[j]=b0+b1+b2+w*0.05;
+          if(Math.abs(pd[j])>peak) peak=Math.abs(pd[j]);
+        }
+        var norm=0.92/(peak||1);
+        for(var k=0;k<pd.length;k++) pd[k]*=norm;
+        /* iOS unlock: play one silent sample inside this very tap, so
+           the context is truly running before any real sound is due. */
+        var unlock = audioCtx.createBufferSource();
+        unlock.buffer = audioCtx.createBuffer(1,1,audioCtx.sampleRate);
+        unlock.connect(audioCtx.destination); unlock.start(0);
+      }
+      if(audioCtx.state!=="running") audioCtx.resume();
+      return audioCtx;
+    }catch(e){ return null; }
+  }
+  /* Unlock on the touch itself, before click/input fires — iOS only
+     trusts audio started synchronously inside a real gesture. Any tap
+     anywhere warms the context up, so the first cup tap already sings. */
+  ["pointerdown","touchstart"].forEach(function(ev){
+    document.addEventListener(ev,function(){ ensureAudio(); },{passive:true,capture:true});
+  });
+  function tone(f0,f1,dur,peak,type,delay){
+    var ctx=ensureAudio(); if(!ctx) return;
+    var t=ctx.currentTime+(delay||0);
+    var osc=ctx.createOscillator(), g=ctx.createGain();
+    osc.type=type||"sine";
+    osc.frequency.setValueAtTime(Math.max(30,f0),t);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(peak,t+0.03); /* gentle onset, no click */
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    osc.connect(g); g.connect(masterGain);
+    osc.start(t); osc.stop(t+dur+0.05);
+  }
+  function noiseHit(f0,f1,dur,peak,filterType,q,delay,usePink){
+    var ctx=ensureAudio(); if(!ctx) return;
+    var t=ctx.currentTime+(delay||0);
+    var src=ctx.createBufferSource(); src.buffer=(usePink&&pinkBuf)?pinkBuf:noiseBuf; src.loop=true;
+    src.playbackRate.value=0.9+Math.random()*0.2;
+    var flt=ctx.createBiquadFilter(); flt.type=filterType||"bandpass"; flt.Q.value=q||0.9;
+    flt.frequency.setValueAtTime(f0,t);
+    flt.frequency.exponentialRampToValueAtTime(Math.max(40,f1),t+dur);
+    var g=ctx.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(peak,t+0.04); /* gentle onset, no clack */
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    src.connect(flt); flt.connect(g); g.connect(masterGain);
+    src.start(t); src.stop(t+dur+0.05);
+  }
+  function plopSound(delay,base){
+    /* A vegetable dropping into the jar: a soft splash and a dull,
+       short thud — no long cartoon pitch sweep. Slightly different
+       every time, like real vegetables. */
+    base=(base||340)*(0.92+Math.random()*0.16);
+    tone(base,base*0.62,0.13,0.2,"sine",delay||0);
+    noiseHit(820,320,0.19,0.2,"bandpass",0.6,delay||0,true);
+  }
+  function popSound(delay){
+    tone(520,210,0.12,0.3,"triangle",delay||0);
+    noiseHit(760,300,0.12,0.13,"bandpass",0.7,delay||0,true);
+  }
+  function dingSound(delay){
+    delay=delay||0;
+    tone(784,784,0.6,0.26,"sine",delay);
+    tone(988,988,0.65,0.24,"sine",delay+0.14);
+    tone(1175,1175,0.9,0.26,"sine",delay+0.28);
+    tone(2349,2349,0.5,0.07,"sine",delay+0.28);
+  }
+  function splashSound(){
+    /* Washing: soft water only — no droplet ticks, nothing that
+       sounds like a faucet dripping. */
+    noiseHit(1250,600,0.85,0.32,"bandpass",0.55,0,true);
+    noiseHit(850,420,0.7,0.24,"bandpass",0.6,0.14,true);
+    softBubble(0.3,0.035); softBubble(0.55,0.028);
+  }
+  function sprinkleSound(){
+    /* Spices falling: a soft, sandy wash — no sharp tick-tick clicks. */
+    noiseHit(1900,1300,0.4,0.085,"bandpass",0.55,0,true);
+    noiseHit(1500,1050,0.38,0.065,"bandpass",0.55,0.22,true);
+    plopSound(0.4,320); plopSound(0.66,270);
+  }
+  function stirSound(){
+    /* Stirring: gentle water swirls only — no spoon clack-clack
+       against the glass. */
+    for(var i=0;i<3;i++){
+      noiseHit(480,1050,0.3,0.15,"bandpass",0.8,i*0.29,true);
+      noiseHit(1050,520,0.24,0.1,"bandpass",0.8,i*0.29+0.17,true);
+    }
+  }
+  function thunkSound(delay){
+    tone(160,60,0.3,0.45,"sine",delay||0);
+    noiseHit(420,150,0.18,0.2,"lowpass",0.7,delay||0);
+    plopSound((delay||0)+0.03,240);
+  }
+  function sealSound(){
+    /* Lid twisting on: one soft, smooth turn — no clack-clack
+       ratchet clicks — then a gentle pop as it seals. */
+    noiseHit(620,880,0.38,0.11,"bandpass",0.65,0,true);
+    noiseHit(880,640,0.26,0.08,"bandpass",0.65,0.2,true);
+    popSound(0.5);
+  }
+  function bubbleBlipsSound(){
+    /* Airlock bubbles: small, soft, irregular — like real bubbles
+       coming up through water, not a little melody. */
+    for(var i=0;i<5;i++)
+      softBubble(i*0.26+Math.random()*0.1,0.04+Math.random()*0.025);
+  }
+  function crunchSound(){
+    [0,0.24,0.5].forEach(function(d,ci){
+      for(var i=0;i<5;i++)
+        noiseHit(1000+Math.random()*800,580,0.06,0.22,"bandpass",0.9,d+i*0.04,true);
+      noiseHit(520,220,0.14,0.18,"lowpass",0.8,d);
+    });
+  }
+  /* ================= Cup pouring: the Water Tracker drinking sound =================
+     Copied exactly from Yasef's Water Tracker app (the Glass/Bottle
+     drink): four gulps at 192/168/182/158 Hz, one every 0.3s, each
+     gulp three bubble tones plus 14 tiny random bubbles, same pitch
+     and volume envelopes, same bus gain of 2 straight to the speaker.
+     That is the somebody-drinking-water sound — no invented version.
+     The only difference: the Water Tracker waits 0.73s while its
+     figure lifts the glass; here the cup tips in about 0.15s, so the
+     gulps start then and run about 1.3s, matching the pour. */
+  var pourBus=null, pourStartedAt=0;
+  function softBubble(delay,peak){
+    /* One small bubble in water: a short puff of noise through a
+       resonant filter that rises a little — no tone, no beep.
+       (Used by the washing and airlock sounds, not the pour.) */
+    var f=380+Math.random()*360;
+    noiseHit(f,f*(1.15+Math.random()*0.2),0.13+Math.random()*0.05,(peak||0.04)*6,"bandpass",4,delay||0,true);
+  }
+  function stopPourSound(){
+    if(pourBus){ try{ pourBus.disconnect(); }catch(e){} pourBus=null; }
+    pourStartedAt=0;
+  }
+  function startPourSound(){
+    var ctx=ensureAudio(); if(!ctx) return;
+    var now=Date.now();
+    /* Sliding or fast tapping: let the four gulps finish instead of
+       restarting on the first gulp over and over. */
+    if(pourBus && now-pourStartedAt<1100) return;
+    stopPourSound();
+    pourStartedAt=now;
+    pourBus=ctx.createGain();
+    pourBus.gain.value=2;
+    pourBus.connect(ctx.destination);
+    var bus=pourBus;
+    var start=ctx.currentTime+.15;
+    [192,168,182,158].forEach(function(hz,i){
+      var t=start+i*.3;
+      function bubble(delay,pitch,volume,duration){
+        var osc=ctx.createOscillator(), gain=ctx.createGain();
+        var at=t+delay;
+        osc.frequency.setValueAtTime(pitch,at);
+        osc.frequency.exponentialRampToValueAtTime(.82*pitch,at+.22*duration);
+        osc.frequency.exponentialRampToValueAtTime(2.3*pitch,at+duration);
+        gain.gain.setValueAtTime(0,at);
+        gain.gain.linearRampToValueAtTime(volume,at+.32*duration);
+        gain.gain.exponentialRampToValueAtTime(.00001,at+duration);
+        osc.connect(gain); gain.connect(bus);
+        osc.start(at); osc.stop(at+duration);
+      }
+      bubble(0,hz*.72,.09,.09);
+      bubble(.042,hz,.2,.15);
+      bubble(.084,hz*1.71,.066,.095);
+      for(var j=0;j<14;j++){
+        bubble(.025+Math.random()*.145,380+Math.random()*770,.006+Math.random()*.026,.018+Math.random()*.042);
+      }
+    });
+  }
+  function guideStepSound(step){
+    if(step===0) splashSound();                                   /* wash */
+    else if(step===1){ plopSound(0,360); plopSound(0.22,300); plopSound(0.44,255); } /* vegetables in */
+    else if(step===2) sprinkleSound();                            /* spices */
+    else if(step===3) stirSound();                                /* stir salt water */
+    else if(step===4) startPourSound(2200);                       /* pour brine */
+    else if(step===5) thunkSound(0.15);                           /* weight on */
+    else if(step===6) sealSound();                                /* airlock lid twist + pop */
+    else if(step===7) bubbleBlipsSound();                         /* airlock bubbles */
+    else if(step===8) crunchSound();                              /* taste */
+    else if(step===9) dingSound(0);                               /* fridge, ready */
+  }
+  function updateSoundBtn(){
+    var btn=$("soundBtn"); if(!btn) return;
+    btn.classList.toggle("off",!soundOn);
+    btn.setAttribute("aria-pressed",soundOn?"true":"false");
+    btn.setAttribute("aria-label",T(soundOn?"soundOn":"soundOff"));
+    $("soundLabel").textContent=T(soundOn?"soundOn":"soundOff");
+  }
+  $("soundBtn").addEventListener("click",function(){
+    soundOn=!soundOn;
+    try{ localStorage.setItem("pickle-timer-sound",soundOn?"on":"off"); }catch(e){}
+    if(!soundOn) stopPourSound();
+    updateSoundBtn();
+    if(soundOn){ ensureAudio(); startPourSound(1450); } /* preview: just the glug-glug pour */
+  });
 
   var jars = [{name:"Jar 1", start:Date.now()}];
   var current = 0;
@@ -1435,6 +1692,8 @@
     svg.classList.remove("done-yes","done-notyet","yes","notyet");
     void svg.getBoundingClientRect();
     svg.classList.add("opening");
+    popSound(0);
+    later(function(){ plopSound(0,290); },560);
     $("stageVerdict").hidden=true;
     setTasteButtons(false);
     setCaption("captionPop");
@@ -1456,6 +1715,8 @@
     setTasteButtons(false);
     recordTaste(answer);
     var svg=$("jarSvg");
+    if(answer==="yes"){ crunchSound(); dingSound(0.55); }
+    later(function(){ thunkSound(0); }, answer==="yes" ? 2250 : 2700);
     svg.classList.add(answer==="yes" ? "yes" : "notyet");
     setCaption(answer==="yes" ? "captionYes" : "captionNotYet");
     later(function(){
@@ -1703,12 +1964,13 @@
       b.classList.toggle("picked",Math.abs(cups-(i+1))<0.03);
     });
     /* the pour: cup tips, glug bubbles, counter counts 1, 2, 3... */
+    if(animate) startPourSound(reduceMotion?700:1250);
     if(countRaf) cancelAnimationFrame(countRaf);
     if(animate && !reduceMotion){
       var scene=$("pourScene");
       scene.classList.add("pouring");
       clearTimeout(pourTimer);
-      pourTimer=setTimeout(function(){scene.classList.remove("pouring");},780);
+      pourTimer=setTimeout(function(){scene.classList.remove("pouring");},1250);
       var from=shownCups, to=cups, startT=null, lastWhole=Math.floor(from);
       var tick=function(ts){
         if(!startT) startT=ts;
@@ -1767,22 +2029,22 @@
   $("guideNext").addEventListener("click",function(){
     stopGuidePlay();
     guideStep=(guideStep>=L[lang].guideSteps.length-1)?0:guideStep+1;
-    renderGuide();
+    renderGuide(); guideStepSound(guideStep);
   });
   $("guideBack").addEventListener("click",function(){
     stopGuidePlay();
     if(guideStep>0) guideStep--;
-    renderGuide();
+    renderGuide(); guideStepSound(guideStep);
   });
   $("guidePlay").addEventListener("click",function(){
     if(guideTimer){ stopGuidePlay(); return; }
     if(guideStep>=L[lang].guideSteps.length-1) guideStep=0;
-    renderGuide();
+    renderGuide(); guideStepSound(guideStep);
     this.textContent="⏸";
     this.setAttribute("aria-label",T("guidePause"));
     guideTimer=setInterval(function(){
       if(guideStep>=L[lang].guideSteps.length-1){ stopGuidePlay(); return; }
-      guideStep++; renderGuide();
+      guideStep++; renderGuide(); guideStepSound(guideStep);
     },3000);
   });
   document.querySelectorAll("#strengthRow button").forEach(function(btn){
@@ -1844,6 +2106,7 @@
     $("waterPlus").setAttribute("aria-label",T("ariaMore"));
     $("cupPips").setAttribute("aria-label",T("ariaCups"));
     pipBtns.forEach(function(b,i){ b.setAttribute("aria-label",T("ariaCup",{n:i+1})); });
+    updateSoundBtn();
     render(); calc(false); renderGuide();
   }
   document.querySelectorAll(".lang-btn").forEach(function(b){
