@@ -551,10 +551,27 @@
     .jar-search .search-text{font-size:1.12rem}
   }
 
-  .recipe{border-top:2px solid #edf4ec;padding:16px 0 4px}
-  .recipe:first-of-type{border-top:none;padding-top:2px}
-  .recipe h3{font-family:"Baloo 2",cursive;font-size:1.3rem;margin:0;color:var(--navy)}
-  .recipe .tag{display:inline-block;background:#e2f6e4;color:var(--green-d);font-weight:900;border-radius:999px;padding:3px 12px;font-size:.85rem;margin:6px 0 10px}
+  /* Each recipe folds inside the Recipes section: a soft colored
+     row with its name and timing, tap to open, one open at a time
+     (see the script below) — no long scrolling through recipes. */
+  .recipe{border:2px solid var(--line);border-radius:18px;margin-top:10px;overflow:hidden;background:#f4fbf2}
+  .recipe:nth-of-type(2){background:#eef7ff;border-color:#bcd9fb}
+  .recipe:nth-of-type(3){background:#fff6e8;border-color:#f5dfae}
+  .recipe:nth-of-type(4){background:#fff1ec;border-color:#f3c6b8}
+  .recipe:nth-of-type(5){background:#eef8ee;border-color:#a9e8c6}
+  .recipe:nth-of-type(6){background:#fdf3e3;border-color:#e0c48f}
+  .recipe:nth-of-type(7){background:#f0fdfa;border-color:#99d8cc}
+  .recipe>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    min-height:58px;padding:10px 14px;cursor:pointer}
+  .recipe>summary::-webkit-details-marker{display:none}
+  .recipe>summary::after{content:"▾";flex:0 0 34px;height:34px;border-radius:50%;
+    background:#fff;color:var(--green-d);display:grid;place-items:center;font-size:1.05rem;transition:transform .25s ease}
+  .recipe[open]>summary::after{transform:rotate(180deg)}
+  .recipe>summary:focus-visible{outline:3px solid var(--navy);outline-offset:-3px}
+  .recipe-head{display:block;min-width:0}
+  .recipe h3{font-family:"Baloo 2",cursive;font-size:1.28rem;line-height:1.2;margin:0;color:var(--navy)}
+  .recipe .tag{display:inline-block;background:rgba(255,255,255,.85);color:var(--green-d);font-weight:900;border-radius:999px;padding:3px 12px;font-size:.85rem;margin:5px 0 0}
+  .recipe-body{padding:2px 16px 14px}
   .recipe h4{margin:12px 0 6px;font-size:.95rem;color:var(--navy2)}
   .recipe ul,.recipe ol{margin:0;padding-left:22px;color:var(--navy2);font-weight:700;line-height:1.6}
   .recipe li{margin:3px 0}
@@ -681,7 +698,15 @@
   .acc>summary h2{margin:0}
   .preview>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:900;color:var(--navy);font-size:.98rem;cursor:default}
   .preview>summary output{color:var(--green-d)}
-  @media(min-width:641px){.acc>summary{cursor:default}}
+  /* Every section heading is a tap target with its arrow, on every
+     screen: one window open at a time (see the script below). */
+  .acc{scroll-margin-top:12px}
+  .acc>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;cursor:pointer}
+  .acc>summary::after{content:"▾";flex:0 0 34px;height:34px;border-radius:50%;
+    background:var(--soft);color:var(--green-d);display:grid;place-items:center;font-size:1.05rem;transition:transform .25s ease}
+  .acc[open]>summary::after{transform:rotate(180deg)}
+  .acc>summary:focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:12px}
+  @media(min-width:641px){.acc:not([open]){padding-top:6px;padding-bottom:6px}}
 
   /* Phone: jar + taste + start on the first screen, the rest folded.
      No scrolling down, down, down. */
@@ -1384,52 +1409,159 @@
         <ul class="timeline" id="timeline"></ul>
       </details>
 
-      <details class="card acc" open>
-        <summary><h2 id="recipesH">Two jars worth making</h2></summary>
-        <p class="card-sub" id="recipesSub">Salt, water, patience. Always taste with a clean fork — never fingers in the jar.</p>
+      <details class="card acc recipes-acc">
+        <summary><h2 id="recipesH">Pickle recipes worth making</h2></summary>
+        <p class="card-sub" id="recipesSub">Tap a recipe to open it — only one stays open at a time. All salt brine, no vinegar. Always taste with a clean fork — never fingers in the jar.</p>
 
-        <div class="recipe">
-          <h3>Classic salt-brine cucumbers</h3>
-          <span class="tag">Light sour day 3–4 · half sour day 4–7</span>
-          <h4>You need</h4>
-          <ul>
+        <details class="recipe">
+          <summary><span class="recipe-head"><h3>Classic salt-brine cucumbers</h3><span class="tag">Light sour day 3–4 · half sour day 4–7</span></span></summary>
+          <div class="recipe-body">
+            <h4>You need</h4>
+            <ul>
             <li>Small firm cucumbers, enough to pack your jar tight</li>
             <li>1 liter water + 35 g salt (the calculator above does any size)</li>
             <li>4–5 garlic cloves, a handful of dill</li>
             <li>1 teaspoon mustard seeds, a few black peppercorns</li>
             <li>Optional: 1 small hot pepper, a grape or oak leaf for crunch</li>
-          </ul>
-          <h4>Simple steps</h4>
-          <ol>
+            </ul>
+            <h4>Simple steps</h4>
+            <ol>
             <li>Wash cucumbers well; trim the blossom end. Soak in cold water 1 hour if they feel soft.</li>
             <li>Dissolve the salt in the water. Put garlic, dill, and spices in the jar.</li>
             <li>Pack cucumbers in tight, standing up if you can.</li>
             <li>Pour brine over until everything is covered. Set the weight on top so nothing floats.</li>
             <li>Cover with the airlock lid, fill the airlock to its line with water, and leave at room temperature.</li>
             <li>Taste with a clean fork on day 3–4. When it tastes right, move the jar to the fridge.</li>
-          </ol>
-        </div>
+            </ol>
+          </div>
+        </details>
 
-        <div class="recipe">
-          <h3>Turkish mixed turşu</h3>
-          <span class="tag">Fully sour 7–10 days · deep old-style 3–4 weeks</span>
-          <h4>You need</h4>
-          <ul>
+        <details class="recipe">
+          <summary><span class="recipe-head"><h3>Turkish mixed turşu</h3><span class="tag">Fully sour 7–10 days · deep old-style 3–4 weeks</span></span></summary>
+          <div class="recipe-body">
+            <h4>You need</h4>
+            <ul>
             <li>Mixed vegetables: cucumbers, carrots, cauliflower, green beans, cabbage, green tomatoes — whatever is firm and fresh</li>
             <li>1 liter water + 40 g salt, a little stronger for mixed vegetables</li>
             <li>6 garlic cloves, 1 hot pepper if you like heat</li>
             <li>A handful of parsley and dill, a few chickpeas (the old way, for crunch)</li>
-          </ul>
-          <h4>Simple steps</h4>
-          <ol>
+            </ul>
+            <h4>Simple steps</h4>
+            <ol>
             <li>Wash and cut vegetables into bite-size pieces; keep cucumbers whole if small.</li>
             <li>Layer vegetables, garlic, herbs, and chickpeas in the jar, packing as you go.</li>
             <li>Dissolve salt in water, pour over until covered, and set the weight on top.</li>
             <li>Airlock on, room temperature. Bubbles in the airlock mean it's working.</li>
             <li>Taste with a clean fork around day 7. For deep old-style turşu, let it go 3–4 weeks, then fridge it.</li>
             <li>Save the brine — a small glass of turşu suyu is the best part.</li>
-          </ol>
-        </div>
+            </ol>
+          </div>
+        </details>
+
+        <details class="recipe">
+          <summary><span class="recipe-head"><h3>Cabbage turşu</h3><span class="tag">Tangy 7–10 days · deep 2–3 weeks</span></span></summary>
+          <div class="recipe-body">
+            <h4>You need</h4>
+            <ul>
+            <li>1 small firm cabbage (about 1 kg), cut into wedges</li>
+            <li>1 liter water + 40 g salt</li>
+            <li>6 garlic cloves, 1 small hot pepper if you like heat</li>
+            <li>A handful of parsley, a few chickpeas (the old way)</li>
+            </ul>
+            <h4>Simple steps</h4>
+            <ol>
+            <li>Wash the cabbage and cut it into wedges, keeping a piece of the core on each so the leaves hold together.</li>
+            <li>Layer the wedges, garlic, parsley, and chickpeas in the jar, packing tight as you go.</li>
+            <li>Dissolve the salt in the water, pour over until covered, and set the weight on top — cabbage loves to float.</li>
+            <li>Airlock on, room temperature. Bubbles in the airlock mean it's working.</li>
+            <li>Taste with a clean fork on day 7. Tangy at 7–10 days, deeper at 2–3 weeks — then into the fridge.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="recipe">
+          <summary><span class="recipe-head"><h3>Carrot turşu</h3><span class="tag">Crunchy 5–7 days · fully sour 7–10 days</span></span></summary>
+          <div class="recipe-body">
+            <h4>You need</h4>
+            <ul>
+            <li>Firm carrots, peeled — enough to pack your jar tight</li>
+            <li>1 liter water + 35 g salt</li>
+            <li>4–5 garlic cloves, a handful of dill or parsley</li>
+            <li>1 teaspoon mustard seeds, a few peppercorns, 1 hot pepper if you like</li>
+            </ul>
+            <h4>Simple steps</h4>
+            <ol>
+            <li>Peel the carrots and cut them into sticks the length of your jar, or into thick coins.</li>
+            <li>Pack them in tight, standing up if you can, with the garlic, herbs, and spices between them.</li>
+            <li>Dissolve the salt in the water, pour over until covered, and set the weight on top.</li>
+            <li>Airlock on, room temperature.</li>
+            <li>Taste with a clean fork on day 5. Crunchy and tangy at 5–7 days, fully sour at 7–10 — then into the fridge.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="recipe">
+          <summary><span class="recipe-head"><h3>Green tomato turşu</h3><span class="tag">Firm and tangy 10–14 days</span></span></summary>
+          <div class="recipe-body">
+            <h4>You need</h4>
+            <ul>
+            <li>Firm green tomatoes — enough to pack your jar tight</li>
+            <li>1 liter water + 40 g salt</li>
+            <li>6 garlic cloves, a handful of parsley and dill</li>
+            <li>1 hot pepper if you like heat, a few chickpeas (the old way)</li>
+            </ul>
+            <h4>Simple steps</h4>
+            <ol>
+            <li>Wash the tomatoes. Cut big ones in halves or quarters, keep small ones whole, and prick the skin a few times with a clean fork so the brine gets in.</li>
+            <li>Pack them in tight with the garlic, herbs, and chickpeas between them.</li>
+            <li>Dissolve the salt in the water, pour over until covered, and set the weight on top.</li>
+            <li>Airlock on, room temperature. Green tomatoes are slow — give them time.</li>
+            <li>Taste with a clean fork on day 10. Firm and tangy at 10–14 days — fridge it when it tastes right.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="recipe">
+          <summary><span class="recipe-head"><h3>Pepper turşu</h3><span class="tag">Bright 5–7 days · fully sour 7–10 days</span></span></summary>
+          <div class="recipe-body">
+            <h4>You need</h4>
+            <ul>
+            <li>Long sweet or hot peppers — enough to pack your jar tight</li>
+            <li>1 liter water + 35 g salt</li>
+            <li>5 garlic cloves, a handful of parsley</li>
+            <li>A few chickpeas (the old way), a carrot cut in sticks for color if you like</li>
+            </ul>
+            <h4>Simple steps</h4>
+            <ol>
+            <li>Wash the peppers, trim the stems a little, and slit each pepper once lengthwise so the brine gets inside. Gloves if they are hot ones.</li>
+            <li>Pack them in tight with the garlic, parsley, and chickpeas between them.</li>
+            <li>Dissolve the salt in the water, pour over until covered, and set the weight on top — peppers really want to float.</li>
+            <li>Airlock on, room temperature.</li>
+            <li>Taste with a clean fork on day 5. Bright at 5–7 days, fully sour at 7–10 — then into the fridge.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="recipe">
+          <summary><span class="recipe-head"><h3>Cauliflower turşu</h3><span class="tag">Crunchy and sour 7–10 days</span></span></summary>
+          <div class="recipe-body">
+            <h4>You need</h4>
+            <ul>
+            <li>1 medium cauliflower, cut into florets</li>
+            <li>1 liter water + 40 g salt</li>
+            <li>6 garlic cloves, 1 carrot sliced for color if you like</li>
+            <li>A handful of parsley or dill, 1 hot pepper if you like heat</li>
+            </ul>
+            <h4>Simple steps</h4>
+            <ol>
+            <li>Wash the florets well, soak them in cold water 15 minutes, and drain.</li>
+            <li>Pack them in tight with the garlic, herbs, and carrot between them — florets like to trap air, so press as you go.</li>
+            <li>Dissolve the salt in the water, pour over until covered, and set the weight on top.</li>
+            <li>Airlock on, room temperature. Bubbles in the airlock mean it's working.</li>
+            <li>Taste with a clean fork on day 7. Crunchy and sour at 7–10 days — then into the fridge.</li>
+            </ol>
+          </div>
+        </details>
       </details>
 
       <details class="card acc" open>
@@ -1480,7 +1612,7 @@
     tasteDaysH:"Taste days", tasteDaysSub:"Room temperature, cucumbers under the brine. Warmer kitchen = a little faster.",
     saltH:"Salt brine, no guessing", saltSub:"Any jar size works — tap − or +, slide, or tap the cups and watch them pour in. Classic 3.5% is the sweet spot for cucumbers.", waterLabel:"Water",
     strength:["Light · 3%","Classic · 3.5%","Strong · 5%"],
-    recipesH:"Two jars worth making", recipesSub:"Salt, water, patience. Always taste with a clean fork — never fingers in the jar.",
+    recipesH:"Pickle recipes worth making", recipesSub:"Tap a recipe to open it — only one stays open at a time. All salt brine, no vinegar. Always taste with a clean fork — never fingers in the jar.",
     tipsH:"Good signs & stop signs",
     jarGuideH:"What jar should I use?", jarGuideSub:"Three sizes, three easy choices — small, medium, or big. Every one needs a way for gas to get out, and a weight on top.",
     jarOptions:[
@@ -1554,12 +1686,13 @@
       {day:7,what:"Fully sour",note:"About 7–10 days; fridge when you love it"},
       {day:21,what:"Deep old-style",note:"3–4 weeks for the deep taste"}],
     recipes:[
-      {h:"Classic salt-brine cucumbers",tag:"Light sour day 3–4 · half sour day 4–7",need:"You need",stepsH:"Simple steps",
-       items:["Small firm cucumbers, enough to pack your jar tight","1 liter water + 35 g salt (the calculator above does any size)","4–5 garlic cloves, a handful of dill","1 teaspoon mustard seeds, a few black peppercorns","Optional: 1 small hot pepper, a grape or oak leaf for crunch"],
-       steps:["Wash cucumbers well; trim the blossom end. Soak in cold water 1 hour if they feel soft.","Dissolve the salt in the water. Put garlic, dill, and spices in the jar.","Pack cucumbers in tight, standing up if you can.","Pour brine over until everything is covered. Set the weight on top so nothing floats.","Cover with the airlock lid, fill the airlock to its line with water, and leave at room temperature.","Taste with a clean fork on day 3–4. When it tastes right, move the jar to the fridge."]},
-      {h:"Turkish mixed turşu",tag:"Fully sour 7–10 days · deep old-style 3–4 weeks",need:"You need",stepsH:"Simple steps",
-       items:["Mixed vegetables: cucumbers, carrots, cauliflower, green beans, cabbage, green tomatoes — whatever is firm and fresh","1 liter water + 40 g salt, a little stronger for mixed vegetables","6 garlic cloves, 1 hot pepper if you like heat","A handful of parsley and dill, a few chickpeas (the old way, for crunch)"],
-       steps:["Wash and cut vegetables into bite-size pieces; keep cucumbers whole if small.","Layer vegetables, garlic, herbs, and chickpeas in the jar, packing as you go.","Dissolve salt in water, pour over until covered, and set the weight on top.","Airlock on, room temperature. Bubbles in the airlock mean it's working.","Taste with a clean fork around day 7. For deep old-style turşu, let it go 3–4 weeks, then fridge it.","Save the brine — a small glass of turşu suyu is the best part."]}],
+      {"h": "Classic salt-brine cucumbers", "tag": "Light sour day 3–4 · half sour day 4–7", "need": "You need", "stepsH": "Simple steps", "items": ["Small firm cucumbers, enough to pack your jar tight", "1 liter water + 35 g salt (the calculator above does any size)", "4–5 garlic cloves, a handful of dill", "1 teaspoon mustard seeds, a few black peppercorns", "Optional: 1 small hot pepper, a grape or oak leaf for crunch"], "steps": ["Wash cucumbers well; trim the blossom end. Soak in cold water 1 hour if they feel soft.", "Dissolve the salt in the water. Put garlic, dill, and spices in the jar.", "Pack cucumbers in tight, standing up if you can.", "Pour brine over until everything is covered. Set the weight on top so nothing floats.", "Cover with the airlock lid, fill the airlock to its line with water, and leave at room temperature.", "Taste with a clean fork on day 3–4. When it tastes right, move the jar to the fridge."]},
+      {"h": "Turkish mixed turşu", "tag": "Fully sour 7–10 days · deep old-style 3–4 weeks", "need": "You need", "stepsH": "Simple steps", "items": ["Mixed vegetables: cucumbers, carrots, cauliflower, green beans, cabbage, green tomatoes — whatever is firm and fresh", "1 liter water + 40 g salt, a little stronger for mixed vegetables", "6 garlic cloves, 1 hot pepper if you like heat", "A handful of parsley and dill, a few chickpeas (the old way, for crunch)"], "steps": ["Wash and cut vegetables into bite-size pieces; keep cucumbers whole if small.", "Layer vegetables, garlic, herbs, and chickpeas in the jar, packing as you go.", "Dissolve salt in water, pour over until covered, and set the weight on top.", "Airlock on, room temperature. Bubbles in the airlock mean it's working.", "Taste with a clean fork around day 7. For deep old-style turşu, let it go 3–4 weeks, then fridge it.", "Save the brine — a small glass of turşu suyu is the best part."]},
+      {"h": "Cabbage turşu", "tag": "Tangy 7–10 days · deep 2–3 weeks", "need": "You need", "stepsH": "Simple steps", "items": ["1 small firm cabbage (about 1 kg), cut into wedges", "1 liter water + 40 g salt", "6 garlic cloves, 1 small hot pepper if you like heat", "A handful of parsley, a few chickpeas (the old way)"], "steps": ["Wash the cabbage and cut it into wedges, keeping a piece of the core on each so the leaves hold together.", "Layer the wedges, garlic, parsley, and chickpeas in the jar, packing tight as you go.", "Dissolve the salt in the water, pour over until covered, and set the weight on top — cabbage loves to float.", "Airlock on, room temperature. Bubbles in the airlock mean it's working.", "Taste with a clean fork on day 7. Tangy at 7–10 days, deeper at 2–3 weeks — then into the fridge."]},
+      {"h": "Carrot turşu", "tag": "Crunchy 5–7 days · fully sour 7–10 days", "need": "You need", "stepsH": "Simple steps", "items": ["Firm carrots, peeled — enough to pack your jar tight", "1 liter water + 35 g salt", "4–5 garlic cloves, a handful of dill or parsley", "1 teaspoon mustard seeds, a few peppercorns, 1 hot pepper if you like"], "steps": ["Peel the carrots and cut them into sticks the length of your jar, or into thick coins.", "Pack them in tight, standing up if you can, with the garlic, herbs, and spices between them.", "Dissolve the salt in the water, pour over until covered, and set the weight on top.", "Airlock on, room temperature.", "Taste with a clean fork on day 5. Crunchy and tangy at 5–7 days, fully sour at 7–10 — then into the fridge."]},
+      {"h": "Green tomato turşu", "tag": "Firm and tangy 10–14 days", "need": "You need", "stepsH": "Simple steps", "items": ["Firm green tomatoes — enough to pack your jar tight", "1 liter water + 40 g salt", "6 garlic cloves, a handful of parsley and dill", "1 hot pepper if you like heat, a few chickpeas (the old way)"], "steps": ["Wash the tomatoes. Cut big ones in halves or quarters, keep small ones whole, and prick the skin a few times with a clean fork so the brine gets in.", "Pack them in tight with the garlic, herbs, and chickpeas between them.", "Dissolve the salt in the water, pour over until covered, and set the weight on top.", "Airlock on, room temperature. Green tomatoes are slow — give them time.", "Taste with a clean fork on day 10. Firm and tangy at 10–14 days — fridge it when it tastes right."]},
+      {"h": "Pepper turşu", "tag": "Bright 5–7 days · fully sour 7–10 days", "need": "You need", "stepsH": "Simple steps", "items": ["Long sweet or hot peppers — enough to pack your jar tight", "1 liter water + 35 g salt", "5 garlic cloves, a handful of parsley", "A few chickpeas (the old way), a carrot cut in sticks for color if you like"], "steps": ["Wash the peppers, trim the stems a little, and slit each pepper once lengthwise so the brine gets inside. Gloves if they are hot ones.", "Pack them in tight with the garlic, parsley, and chickpeas between them.", "Dissolve the salt in the water, pour over until covered, and set the weight on top — peppers really want to float.", "Airlock on, room temperature.", "Taste with a clean fork on day 5. Bright at 5–7 days, fully sour at 7–10 — then into the fridge."]},
+      {"h": "Cauliflower turşu", "tag": "Crunchy and sour 7–10 days", "need": "You need", "stepsH": "Simple steps", "items": ["1 medium cauliflower, cut into florets", "1 liter water + 40 g salt", "6 garlic cloves, 1 carrot sliced for color if you like", "A handful of parsley or dill, 1 hot pepper if you like heat"], "steps": ["Wash the florets well, soak them in cold water 15 minutes, and drain.", "Pack them in tight with the garlic, herbs, and carrot between them — florets like to trap air, so press as you go.", "Dissolve the salt in the water, pour over until covered, and set the weight on top.", "Airlock on, room temperature. Bubbles in the airlock mean it's working.", "Taste with a clean fork on day 7. Crunchy and sour at 7–10 days — then into the fridge."]}],
     tips:[
       "<b>Cloudy brine and bubbles</b> — that's the good bacteria working. Exactly what you want.",
       "<b>Keep cucumbers under the brine</b> with the weight. Anything poking out can spoil.",
@@ -1585,7 +1718,7 @@
     tasteDaysH:"Tadım günleri", tasteDaysSub:"Oda sıcaklığı, salatalıklar salamuranın altında. Mutfak daha sıcaksa biraz daha hızlı olur.",
     saltH:"Tuzlu salamura, tahmin yok", saltSub:"Her kavanoz boyutu olur — − veya + düğmesine dokun, kaydır ya da bardaklara dokun ve dökülüşlerini izle. Klasik %3,5 salatalık için tam kıvamıdır.", waterLabel:"Su",
     strength:["Hafif · %3","Klasik · %3,5","Güçlü · %5"],
-    recipesH:"Yapmaya değer iki kavanoz", recipesSub:"Tuz, su, sabır. Her zaman temiz bir çatalla tat — kavanoza asla parmak sokma.",
+    recipesH:"Yapmaya değer turşu tarifleri", recipesSub:"Açmak için bir tarife dokun — aynı anda sadece biri açık kalır. Hepsi tuzlu salamura, sirke yok. Her zaman temiz bir çatalla tat — kavanoza asla parmak sokma.",
     tipsH:"İyi işaretler ve dur işaretleri",
     jarGuideH:"Hangi kavanozu kullanmalıyım?", jarGuideSub:"Üç boyut, üç kolay seçenek — küçük, orta ya da büyük. Her birinde gazın çıkacağı bir yol ve üstte bir ağırlık olmalı.",
     jarOptions:[
@@ -1664,7 +1797,12 @@
        steps:["Salatalıkları iyice yıka; çiçek ucunu kes. Yumuşak hissediyorlarsa 1 saat soğuk suda beklet.","Tuzu suda erit. Sarımsağı, dereotunu ve baharatları kavanoza koy.","Salatalıkları sıkıca yerleştir, mümkünse dik olarak.","Her şey kapanana kadar salamurayı dök. Hiçbir şey yüzmesin diye ağırlığı üstüne koy.","Hava kilitli kapakla kapat, hava kilidini çizgisine kadar suyla doldur ve oda sıcaklığında bırak.","Gün 3–4'te temiz bir çatalla tat. Tadı hoşuna gittiğinde kavanozu buzdolabına kaldır."]},
       {h:"Türk karışık turşusu",tag:"Tam ekşi 7–10 gün · derin eski usul 3–4 hafta",need:"Gerekenler",stepsH:"Basit adımlar",
        items:["Karışık sebzeler: salatalık, havuç, karnabahar, yeşil fasulye, lahana, yeşil domates — sert ve taze ne varsa","1 litre su + 40 g tuz, karışık sebzeler için biraz daha güçlü","6 diş sarımsak, acı seviyorsan 1 acı biber","Bir avuç maydanoz ve dereotu, birkaç nohut (eski usul, kıtırlık için)"],
-       steps:["Sebzeleri yıka ve lokmalık kes; küçük salatalıkları bütün bırak.","Sebzeleri, sarımsağı, otları ve nohudu kat kat kavanoza yerleştir, bastırarak doldur.","Tuzu suda erit, kapanana kadar dök ve ağırlığı üstüne koy.","Hava kilidini tak, oda sıcaklığında bırak. Hava kilidindeki kabarcıklar çalıştığını gösterir.","Gün 7 civarında temiz bir çatalla tat. Derin eski usul turşu için 3–4 hafta beklet, sonra buzdolabına kaldır.","Salamurayı sakla — bir küçük bardak turşu suyu en güzel kısmıdır."]}],
+       steps:["Sebzeleri yıka ve lokmalık kes; küçük salatalıkları bütün bırak.","Sebzeleri, sarımsağı, otları ve nohudu kat kat kavanoza yerleştir, bastırarak doldur.","Tuzu suda erit, kapanana kadar dök ve ağırlığı üstüne koy.","Hava kilidini tak, oda sıcaklığında bırak. Hava kilidindeki kabarcıklar çalıştığını gösterir.","Gün 7 civarında temiz bir çatalla tat. Derin eski usul turşu için 3–4 hafta beklet, sonra buzdolabına kaldır.","Salamurayı sakla — bir küçük bardak turşu suyu en güzel kısmıdır."]},
+      {"h": "Lahana turşusu", "tag": "Ekşimsi 7–10 gün · derin 2–3 hafta", "need": "Gerekenler", "stepsH": "Basit adımlar", "items": ["1 küçük sert lahana (yaklaşık 1 kg), dilimler hâlinde kesilmiş", "1 litre su + 40 g tuz", "6 diş sarımsak, acı seviyorsan 1 küçük acı biber", "Bir avuç maydanoz, birkaç nohut (eski usul)"], "steps": ["Lahanayı yıka ve yapraklar bir arada kalsın diye her dilimde göbeğinden bir parça bırakarak dilimle.", "Dilimleri, sarımsağı, maydanozu ve nohudu kat kat kavanoza yerleştir, bastırarak doldur.", "Tuzu suda erit, kapanana kadar dök ve ağırlığı üstüne koy — lahana yüzmeyi sever.", "Hava kilidini tak, oda sıcaklığında bırak. Hava kilidindeki kabarcıklar çalıştığını gösterir.", "Gün 7'de temiz bir çatalla tat. 7–10 günde ekşimsi, 2–3 haftada daha derin olur — sonra buzdolabına kaldır."]},
+      {"h": "Havuç turşusu", "tag": "Kıtır 5–7 gün · tam ekşi 7–10 gün", "need": "Gerekenler", "stepsH": "Basit adımlar", "items": ["Sert havuçlar, soyulmuş — kavanozunu sıkıca dolduracak kadar", "1 litre su + 35 g tuz", "4–5 diş sarımsak, bir avuç dereotu ya da maydanoz", "1 çay kaşığı hardal tohumu, birkaç tane karabiber, istersen 1 acı biber"], "steps": ["Havuçları soy ve kavanozunun boyunda çubuklar hâlinde ya da kalın halkalar hâlinde kes.", "Sarımsak, otlar ve baharatlar aralarında olacak şekilde sıkıca yerleştir, mümkünse dik olarak.", "Tuzu suda erit, kapanana kadar dök ve ağırlığı üstüne koy.", "Hava kilidini tak, oda sıcaklığında bırak.", "Gün 5'te temiz bir çatalla tat. 5–7 günde kıtır ve ekşimsi, 7–10 günde tam ekşi olur — sonra buzdolabına kaldır."]},
+      {"h": "Yeşil domates turşusu", "tag": "Sert ve ekşimsi 10–14 gün", "need": "Gerekenler", "stepsH": "Basit adımlar", "items": ["Sert yeşil domatesler — kavanozunu sıkıca dolduracak kadar", "1 litre su + 40 g tuz", "6 diş sarımsak, bir avuç maydanoz ve dereotu", "Acı seviyorsan 1 acı biber, birkaç nohut (eski usul)"], "steps": ["Domatesleri yıka. Büyükleri yarıya ya da dörde böl, küçükleri bütün bırak ve salamura içine girsin diye kabuğunu temiz bir çatalla birkaç yerinden del.", "Sarımsak, otlar ve nohut aralarında olacak şekilde sıkıca yerleştir.", "Tuzu suda erit, kapanana kadar dök ve ağırlığı üstüne koy.", "Hava kilidini tak, oda sıcaklığında bırak. Yeşil domates yavaştır — ona zaman ver.", "Gün 10'da temiz bir çatalla tat. 10–14 günde sert ve ekşimsi olur — tadı hoşuna gittiğinde buzdolabına kaldır."]},
+      {"h": "Biber turşusu", "tag": "Taze 5–7 gün · tam ekşi 7–10 gün", "need": "Gerekenler", "stepsH": "Basit adımlar", "items": ["Uzun tatlı ya da acı biberler — kavanozunu sıkıca dolduracak kadar", "1 litre su + 35 g tuz", "5 diş sarımsak, bir avuç maydanoz", "Birkaç nohut (eski usul), istersen renk için çubuk kesilmiş bir havuç"], "steps": ["Biberleri yıka, saplarını biraz kısalt ve salamura içine girsin diye her biberi boyuna bir kez yar. Acı biberlerse eldiven kullan.", "Sarımsak, maydanoz ve nohut aralarında olacak şekilde sıkıca yerleştir.", "Tuzu suda erit, kapanana kadar dök ve ağırlığı üstüne koy — biberler gerçekten yüzmek ister.", "Hava kilidini tak, oda sıcaklığında bırak.", "Gün 5'te temiz bir çatalla tat. 5–7 günde taze, 7–10 günde tam ekşi olur — sonra buzdolabına kaldır."]},
+      {"h": "Karnabahar turşusu", "tag": "Kıtır ve ekşi 7–10 gün", "need": "Gerekenler", "stepsH": "Basit adımlar", "items": ["1 orta boy karnabahar, çiçeklerine ayrılmış", "1 litre su + 40 g tuz", "6 diş sarımsak, istersen renk için dilimlenmiş 1 havuç", "Bir avuç maydanoz ya da dereotu, acı seviyorsan 1 acı biber"], "steps": ["Çiçekleri iyice yıka, 15 dakika soğuk suda beklet ve süz.", "Sarımsak, otlar ve havuç aralarında olacak şekilde sıkıca yerleştir — çiçekler hava hapseder, doldururken bastır.", "Tuzu suda erit, kapanana kadar dök ve ağırlığı üstüne koy.", "Hava kilidini tak, oda sıcaklığında bırak. Hava kilidindeki kabarcıklar çalıştığını gösterir.", "Gün 7'de temiz bir çatalla tat. 7–10 günde kıtır ve ekşi olur — sonra buzdolabına kaldır."]}],
     tips:[
       "<b>Bulanık salamura ve kabarcıklar</b> — iyi bakteriler çalışıyor demektir. Tam istediğin şey.",
       "<b>Salatalıkları ağırlıkla salamuranın altında tut.</b> Dışarı çıkan her şey bozulabilir.",
@@ -1690,7 +1828,7 @@
     tasteDaysH:"ימי טעימה", tasteDaysSub:"טמפרטורת החדר, מלפפונים מתחת למי המלח. מטבח חם יותר = מעט מהר יותר.",
     saltH:"מי מלח, בלי ניחושים", saltSub:"כל גודל צנצנת עובד — הקישו על − או +, החליקו, או הקישו על הכוסות וצפו בהן נמזגות פנימה. 3.5% קלאסי הוא הנקודה המתוקה למלפפונים.", waterLabel:"מים",
     strength:["קל · 3%","קלאסי · 3.5%","חזק · 5%"],
-    recipesH:"שתי צנצנות ששווה להכין", recipesSub:"מלח, מים, סבלנות. תמיד טועמים במזלג נקי — אף פעם לא אצבעות בצנצנת.",
+    recipesH:"מתכוני חמוצים ששווה להכין", recipesSub:"הקישו על מתכון כדי לפתוח אותו — רק אחד נשאר פתוח בכל פעם. הכול במי מלח, בלי חומץ. תמיד טועמים במזלג נקי — אף פעם לא אצבעות בצנצנת.",
     tipsH:"סימנים טובים וסימני עצירה",
     jarGuideH:"באיזו צנצנת כדאי להשתמש?", jarGuideSub:"שלושה גדלים, שלוש אפשרויות קלות — קטנה, בינונית או גדולה. בכל אחת צריך דרך לגז לצאת ומשקולת מעל.",
     jarOptions:[
@@ -1769,7 +1907,12 @@
        steps:["שטפו היטב את המלפפונים; חתכו את קצה הפריחה. אם הם רכים, השרו במים קרים שעה.","המיסו את המלח במים. שימו בצנצנת את השום, השמיר והתבלינים.","סדרו את המלפפונים בצפיפות, בעמידה אם אפשר.","מזגו מי מלח עד שהכול מכוסה. שימו את המשקולת מעל כדי ששום דבר לא יצוף.","סגרו במכסה עם נשם, מלאו את הנשם במים עד הקו והשאירו בטמפרטורת החדר.","טעמו במזלג נקי ביום 3–4. כשהטעם מוצא חן בעיניכם, העבירו את הצנצנת למקרר."]},
       {h:"חמוצים מעורבים בסגנון טורקי (טורשו)",tag:"חמוץ לגמרי 7–10 ימים · עמוק בסגנון ישן 3–4 שבועות",need:"מה צריך",stepsH:"שלבים פשוטים",
        items:["ירקות מעורבים: מלפפונים, גזר, כרובית, שעועית ירוקה, כרוב, עגבניות ירוקות — כל מה שקשה וטרי","1 ליטר מים + 40 גרם מלח, מעט חזק יותר לירקות מעורבים","6 שיני שום, פלפל חריף אחד אם אוהבים חריף","חופן פטרוזיליה ושמיר, כמה גרגירי חומוס (הדרך הישנה, לפריכות)"],
-       steps:["שטפו וחתכו את הירקות לחתיכות בגודל ביס; מלפפונים קטנים השאירו שלמים.","סדרו בשכבות ירקות, שום, עשבי תיבול וחומוס בצנצנת, ודחסו תוך כדי.","המיסו מלח במים, מזגו עד כיסוי ושימו את המשקולת מעל.","שימו את הנשם והשאירו בטמפרטורת החדר. בועות בנשם אומרות שזה עובד.","טעמו במזלג נקי סביב יום 7. לטורשו עמוק בסגנון ישן, תנו לזה 3–4 שבועות, ואז למקרר.","שמרו את מי המלח — כוס קטנה של מי טורשו היא החלק הכי טוב."]}],
+       steps:["שטפו וחתכו את הירקות לחתיכות בגודל ביס; מלפפונים קטנים השאירו שלמים.","סדרו בשכבות ירקות, שום, עשבי תיבול וחומוס בצנצנת, ודחסו תוך כדי.","המיסו מלח במים, מזגו עד כיסוי ושימו את המשקולת מעל.","שימו את הנשם והשאירו בטמפרטורת החדר. בועות בנשם אומרות שזה עובד.","טעמו במזלג נקי סביב יום 7. לטורשו עמוק בסגנון ישן, תנו לזה 3–4 שבועות, ואז למקרר.","שמרו את מי המלח — כוס קטנה של מי טורשו היא החלק הכי טוב."]},
+      {"h": "חמוצי כרוב", "tag": "חמצמץ 7–10 ימים · עמוק 2–3 שבועות", "need": "מה צריך", "stepsH": "שלבים פשוטים", "items": ["כרוב קטן וקשה אחד (כ־1 ק״ג), חתוך לפרוסות", "1 ליטר מים + 40 גרם מלח", "6 שיני שום, פלפל חריף קטן אחד אם אוהבים חריף", "חופן פטרוזיליה, כמה גרגירי חומוס (הדרך הישנה)"], "steps": ["שטפו את הכרוב וחתכו אותו לפרוסות, והשאירו חלק מהגזע על כל פרוסה כדי שהעלים יישארו יחד.", "סדרו בשכבות את הפרוסות, השום, הפטרוזיליה והחומוס בצנצנת, ודחסו תוך כדי.", "המיסו את המלח במים, מזגו עד כיסוי ושימו את המשקולת מעל — כרוב אוהב לצוף.", "שימו את הנשם והשאירו בטמפרטורת החדר. בועות בנשם אומרות שזה עובד.", "טעמו במזלג נקי ביום 7. חמצמץ ב־7–10 ימים, עמוק יותר ב־2–3 שבועות — ואז למקרר."]},
+      {"h": "חמוצי גזר", "tag": "פריך 5–7 ימים · חמוץ לגמרי 7–10 ימים", "need": "מה צריך", "stepsH": "שלבים פשוטים", "items": ["גזרים קשים, קלופים — מספיק כדי למלא את הצנצנת בצפיפות", "1 ליטר מים + 35 גרם מלח", "4–5 שיני שום, חופן שמיר או פטרוזיליה", "1 כפית זרעי חרדל, כמה גרגירי פלפל, פלפל חריף אחד אם אוהבים"], "steps": ["קלפו את הגזרים וחתכו אותם למקלות באורך הצנצנת, או לעיגולים עבים.", "סדרו אותם בצפיפות, בעמידה אם אפשר, עם השום, עשבי התיבול והתבלינים ביניהם.", "המיסו את המלח במים, מזגו עד כיסוי ושימו את המשקולת מעל.", "שימו את הנשם והשאירו בטמפרטורת החדר.", "טעמו במזלג נקי ביום 5. פריך וחמצמץ ב־5–7 ימים, חמוץ לגמרי ב־7–10 — ואז למקרר."]},
+      {"h": "חמוצי עגבניות ירוקות", "tag": "קשה וחמצמץ 10–14 ימים", "need": "מה צריך", "stepsH": "שלבים פשוטים", "items": ["עגבניות ירוקות קשות — מספיק כדי למלא את הצנצנת בצפיפות", "1 ליטר מים + 40 גרם מלח", "6 שיני שום, חופן פטרוזיליה ושמיר", "פלפל חריף אחד אם אוהבים חריף, כמה גרגירי חומוס (הדרך הישנה)"], "steps": ["שטפו את העגבניות. חתכו גדולות לחצאים או לרבעים, קטנות השאירו שלמות, ודקרו את הקליפה כמה פעמים במזלג נקי כדי שמי המלח ייכנסו.", "סדרו אותן בצפיפות עם השום, עשבי התיבול והחומוס ביניהן.", "המיסו את המלח במים, מזגו עד כיסוי ושימו את המשקולת מעל.", "שימו את הנשם והשאירו בטמפרטורת החדר. עגבניות ירוקות איטיות — תנו להן זמן.", "טעמו במזלג נקי ביום 10. קשה וחמצמץ ב־10–14 ימים — למקרר כשהטעם מוצא חן בעיניכם."]},
+      {"h": "חמוצי פלפל", "tag": "רענן 5–7 ימים · חמוץ לגמרי 7–10 ימים", "need": "מה צריך", "stepsH": "שלבים פשוטים", "items": ["פלפלים ארוכים מתוקים או חריפים — מספיק כדי למלא את הצנצנת בצפיפות", "1 ליטר מים + 35 גרם מלח", "5 שיני שום, חופן פטרוזיליה", "כמה גרגירי חומוס (הדרך הישנה), גזר חתוך למקלות לצבע אם אוהבים"], "steps": ["שטפו את הפלפלים, קיצרו מעט את הגבעולים וחרצו כל פלפל פעם אחת לאורכו כדי שמי המלח ייכנסו. כפפות אם הם חריפים.", "סדרו אותם בצפיפות עם השום, הפטרוזיליה והחומוס ביניהם.", "המיסו את המלח במים, מזגו עד כיסוי ושימו את המשקולת מעל — פלפלים ממש רוצים לצוף.", "שימו את הנשם והשאירו בטמפרטורת החדר.", "טעמו במזלג נקי ביום 5. רענן ב־5–7 ימים, חמוץ לגמרי ב־7–10 — ואז למקרר."]},
+      {"h": "חמוצי כרובית", "tag": "פריך וחמוץ 7–10 ימים", "need": "מה צריך", "stepsH": "שלבים פשוטים", "items": ["כרובית בינונית אחת, חתוכה לפרחים", "1 ליטר מים + 40 גרם מלח", "6 שיני שום, גזר אחד פרוס לצבע אם אוהבים", "חופן פטרוזיליה או שמיר, פלפל חריף אחד אם אוהבים חריף"], "steps": ["שטפו היטב את הפרחים, השרו אותם במים קרים 15 דקות וסננו.", "סדרו אותם בצפיפות עם השום, עשבי התיבול והגזר ביניהם — הפרחים לוכדים אוויר, אז לחצו תוך כדי.", "המיסו את המלח במים, מזגו עד כיסוי ושימו את המשקולת מעל.", "שימו את הנשם והשאירו בטמפרטורת החדר. בועות בנשם אומרות שזה עובד.", "טעמו במזלג נקי ביום 7. פריך וחמוץ ב־7–10 ימים — ואז למקרר."]}],
     tips:[
       "<b>מי מלח עכורים ובועות</b> — החיידקים הטובים עובדים. בדיוק מה שאתם רוצים.",
       "<b>שמרו את המלפפונים מתחת למי המלח</b> עם המשקולת. כל מה שמבצבץ החוצה עלול להתקלקל.",
@@ -2707,18 +2850,84 @@
     b.addEventListener("click",function(){ applyLang(b.getAttribute("data-lang")); });
   });
 
-  /* Phone: sections folded into tap-to-open accordions so the page stays
-     short. Desktop/iPad: everything open, summaries don't collapse.
+  /* One window at a time: tapping a section heading opens that
+     section and closes whichever one was open before it — What jar
+     should I use, Salt brine, Make it step by step, Taste days,
+     the recipes and the signs all take turns, so nobody has to
+     close the last one by hand. Tapping the open section's own
+     arrow still closes it. Phone starts with every section folded
+     so the page stays short; desktop/iPad start with the sections
+     open — except the jar guide and the recipes, which always
+     start folded — and the first tap there keeps the tapped
+     section and folds the rest away.
      The slide preview is never folded — it lives on the jar. */
   var phoneMq = window.matchMedia("(max-width:640px)");
-  /* The jar guide stays folded on every screen until tapped. */
-  var foldables = document.querySelectorAll("details.acc:not(.jar-guide)");
+  var accordions = document.querySelectorAll("details.acc");
+  var foldables = document.querySelectorAll("details.acc:not(.jar-guide):not(.recipes-acc)");
   function setFolded(){
     foldables.forEach(function(d){ d.open = !phoneMq.matches; });
+    document.querySelector("details.jar-guide").open = false;
+    document.querySelector("details.recipes-acc").open = false;
+    document.querySelectorAll("details.recipe").forEach(function(d){ d.open = false; });
   }
-  foldables.forEach(function(d){
+  accordions.forEach(function(d){
     d.querySelector("summary").addEventListener("click",function(e){
-      if(!phoneMq.matches) e.preventDefault();
+      var othersOpen = [];
+      accordions.forEach(function(o){ if(o!==d && o.open) othersOpen.push(o); });
+      if(d.open && othersOpen.length){
+        /* Several open (the desktop/iPad start): tapping one keeps
+           it open and folds the others, instead of closing it. */
+        e.preventDefault();
+        othersOpen.forEach(function(o){ o.open = false; });
+      } else if(!d.open){
+        othersOpen.forEach(function(o){ o.open = false; });
+        /* the tap's default action now opens this section */
+      }
+      /* Otherwise this is the only open section and the tap's
+         default action closes it by hand, as before. */
+      if(othersOpen.length){
+        /* Closing a section above shifts this heading up the page.
+           If it lands out of sight, bring it back to the top so
+           the window just opened is the one on screen. */
+        requestAnimationFrame(function(){
+          var r = d.getBoundingClientRect();
+          if(r.top < 0 || r.top > window.innerHeight - 80){
+            d.scrollIntoView({block:"start",behavior:"auto"});
+          }
+        });
+      }
+    });
+  });
+  /* Same rule inside Recipes: tapping a recipe opens it and folds
+     whichever recipe was open, so the list stays short. Tapping
+     the open recipe's own row closes it by hand. Recipes are
+     always collapsed inside: they start folded — just the names
+     and timings show — and whenever the Recipes section itself
+     is closed (by hand, or because another section opened),
+     every recipe inside folds back up too, so coming back to
+     Recipes always shows the short list, never a long open one. */
+  var recipeDetails = document.querySelectorAll("details.recipe");
+  var recipesAcc = document.querySelector("details.recipes-acc");
+  recipesAcc.addEventListener("toggle",function(){
+    if(!recipesAcc.open){
+      recipeDetails.forEach(function(d){ d.open = false; });
+    }
+  });
+  recipeDetails.forEach(function(d){
+    d.querySelector("summary").addEventListener("click",function(){
+      var othersOpen = [];
+      recipeDetails.forEach(function(o){ if(o!==d && o.open) othersOpen.push(o); });
+      if(!d.open && othersOpen.length){
+        othersOpen.forEach(function(o){ o.open = false; });
+        /* Closing a long recipe above shifts this row up; if it
+           lands out of sight, bring it back to the top. */
+        requestAnimationFrame(function(){
+          var r = d.getBoundingClientRect();
+          if(r.top < 0 || r.top > window.innerHeight - 80){
+            d.scrollIntoView({block:"start",behavior:"auto"});
+          }
+        });
+      }
     });
   });
   var previewDetails = document.querySelector("details.preview");
