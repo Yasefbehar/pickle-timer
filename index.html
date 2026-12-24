@@ -171,18 +171,23 @@
 
   /* ---------- Sour Meter: fancy round dial, wide short strip ----------
      Full width of the jar card, short height: a big round dial with
-     needle on the left, stage + estimated pH on one line, coral LED
-     bar under them, white-silver slider below. The dial is expanded
-     inside the same strip — tighter padding around it keeps the
-     whole box the same size. The jar stays the hero. One control. */
+     needle on the left, stage + estimated pH on one line, gradient
+     LED bar under them, white-silver slider below. The dial is
+     expanded inside the same strip — tighter padding around it
+     keeps the whole box the same size. The jar stays the hero.
+     One control. The LED segments and the dial arc share one
+     gradient: light mint when fresh, through green and yellow
+     to light orange, then orange and coral, with deep red only
+     in the last segment at Day 28 — sour, sour. Each
+     segment lights in its own shade by position. */
   .preview.lab{width:100%;max-width:none;border-radius:18px;padding:6px 10px 3px;
     border:2px solid #0f766e;
     background:linear-gradient(180deg,rgba(240,253,250,.97),rgba(204,242,232,.95));
     box-shadow:0 12px 26px rgba(23,54,93,.20),inset 0 1px 0 #fff}
   .preview.lab>summary{font-family:"IBM Plex Mono",monospace;letter-spacing:.14em;font-size:.8rem}
   .sour-title{display:flex;align-items:center;gap:8px;color:var(--navy)}
-  .sour-title .led{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#ff4a2d;
-    box-shadow:0 0 0 3px rgba(255,74,45,.22);
+  .sour-title .led{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#8fe9b8;
+    box-shadow:0 0 0 3px rgba(110,230,170,.30);
     animation:ledPulse 2.2s ease-in-out infinite}
   @keyframes ledPulse{0%,100%{opacity:1}50%{opacity:.45}}
   .preview.lab>summary output{background:#bfeee3;color:var(--navy);border:1.5px solid #0f766e;border-radius:999px;
@@ -218,17 +223,39 @@
   .sour-segs{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:0;padding:3px;
     border-radius:8px;background:#1a8a7d;border:1px solid #0f766e;
     box-shadow:inset 0 2px 5px rgba(6,78,70,.35),0 1px 0 rgba(255,255,255,.8)}
-  .sour-segs span{height:8px;border-radius:3px;background:linear-gradient(180deg,#ffffff,#e6fff8);
-    border:1px solid #5fb8a8;
-    transition:background .35s ease,box-shadow .35s ease}
-  .sour-segs span.on{background:linear-gradient(180deg,#ffb199 0%,#ff5a3c 52%,#e63312 100%);border-color:#9e1b08;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 7px rgba(255,74,45,.65)}
-  .sour-segs span.on.hot{background:linear-gradient(180deg,#ff9a7a 0%,#f43f1e 48%,#c81e08 100%);border-color:#7c1406;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 9px rgba(244,63,30,.8)}
+  /* one gradient, ten shades: light mint -> green -> yellow ->
+     light orange -> orange -> coral -> deep red only at the end.
+     Unlit segments show a pale tint of their own shade, so the
+     road ahead is always visible. */
+  .sour-segs span{height:8px;border-radius:3px;opacity:.55;
+    background:linear-gradient(180deg,#ffffff,var(--cl));
+    border:1px solid var(--cd);
+    transition:opacity .35s ease,background .35s ease,box-shadow .35s ease}
+  .sour-segs span.on{opacity:1;
+    background:linear-gradient(180deg,var(--cl) 0%,var(--c) 52%,var(--cd) 100%);
+    border-color:var(--cd);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 7px var(--glow)}
+  /* red is delayed to the very end: 1–6 stay light (mint, green,
+     yellow, light orange), 7–8 are orange, 9 is coral, and only
+     segment 10 is deep red — reached at 100%, Day 28 */
+  .sour-segs span:nth-child(1){--cl:#dcfbe8;--c:#8fe9b8;--cd:#37a96c;--glow:rgba(110,230,170,.70)}
+  .sour-segs span:nth-child(2){--cl:#e4f9c9;--c:#a9e26e;--cd:#5fa83d;--glow:rgba(155,220,100,.70)}
+  .sour-segs span:nth-child(3){--cl:#f1fac4;--c:#cfe65c;--cd:#94b62f;--glow:rgba(195,225,90,.70)}
+  .sour-segs span:nth-child(4){--cl:#fdf4bd;--c:#f6da4f;--cd:#c9a41f;--glow:rgba(246,218,79,.72)}
+  .sour-segs span:nth-child(5){--cl:#ffeec1;--c:#fac04a;--cd:#d18d16;--glow:rgba(250,192,74,.75)}
+  .sour-segs span:nth-child(6){--cl:#ffe3b9;--c:#faa94e;--cd:#d67a1c;--glow:rgba(250,169,78,.75)}
+  .sour-segs span:nth-child(7){--cl:#ffd3a9;--c:#f5822a;--cd:#c75e10;--glow:rgba(245,130,42,.78)}
+  .sour-segs span:nth-child(8){--cl:#ffc59c;--c:#ee6a18;--cd:#b84a0c;--glow:rgba(238,106,24,.80)}
+  .sour-segs span:nth-child(9){--cl:#ffb7a3;--c:#f65a41;--cd:#c23a24;--glow:rgba(246,90,65,.82)}
+  .sour-segs span:nth-child(10){--cl:#ff9a86;--c:#c01607;--cd:#7c0f04;--glow:rgba(220,30,10,.90)}
+  /* dial arc segments light up in the same gradient, in step
+     with the LED bar */
+  #sourZoneLit path{opacity:0;transition:opacity .35s ease}
+  #sourZoneLit path.on{opacity:1}
   .sour-index{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:0;
     font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:700;line-height:1.2;
     letter-spacing:.12em;text-transform:uppercase;color:#17365d}
-  .sour-index b{color:#8f1d07;font-size:.88rem;letter-spacing:.04em}
+  .sour-index b{color:#2e7d4f;font-size:.88rem;letter-spacing:.04em}
   .preview.lab input[type=range]{height:30px;accent-color:var(--navy)}
   .preview.lab input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;
     background:linear-gradient(180deg,#ffffff,#dbe4ea);
@@ -857,7 +884,7 @@
       </div>
 
       <details class="preview lab" id="sourPreview" open>
-        <summary><span class="sour-title"><span class="led" aria-hidden="true"></span><span id="sourTitle">SOUR METER</span></span> <output id="previewOut">Day 0</output></summary>
+        <summary><span class="sour-title"><span class="led" id="sourLed" aria-hidden="true"></span><span id="sourTitle">SOUR METER</span></span> <output id="previewOut">Day 0</output></summary>
         <div class="sour-lab">
           <div class="sour-readout" id="sourMeter" role="img" aria-label="Sour meter: fresh, estimated pH 6.0">
             <svg class="sour-dial" viewBox="0 0 100 100" aria-hidden="true">
@@ -875,9 +902,12 @@
                   <stop offset="0%" stop-color="#ffffff"/><stop offset="62%" stop-color="#e6fff8"/>
                   <stop offset="88%" stop-color="#bfeee3"/><stop offset="100%" stop-color="#8fd8c7"/>
                 </radialGradient>
+                <!-- needle takes on the gradient color it points at;
+                     JS recolors these stops as the meter moves -->
                 <linearGradient id="needleGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#7c1406"/><stop offset="55%" stop-color="#e63312"/>
-                  <stop offset="100%" stop-color="#ff6b4a"/>
+                  <stop id="needleStopDark" offset="0%" stop-color="#37a96c"/>
+                  <stop id="needleStopMid" offset="55%" stop-color="#8fe9b8"/>
+                  <stop id="needleStopLight" offset="100%" stop-color="#dcfbe8"/>
                 </linearGradient>
                 <filter id="zoneGlow" x="-30%" y="-30%" width="160%" height="160%">
                   <feGaussianBlur stdDeviation="1.6" result="b"/>
@@ -900,17 +930,37 @@
                   <circle cx="50" cy="50" r="29.5"/><circle cx="50" cy="50" r="23.5"/>
                   <circle cx="50" cy="50" r="17.5"/>
                 </g>
-                <!-- glowing zones: fresh mint -> teal -> deep cyan -->
-                <g fill="none" stroke-width="5.6" filter="url(#zoneGlow)">
-                  <path d="M21.9,66.3 A32.5,32.5 0 0 1 21.9,33.8" stroke="#a7e8c5"/>
-                  <path d="M21.9,33.8 A32.5,32.5 0 0 1 50,17.5" stroke="#34c98e"/>
-                  <path d="M50,17.5 A32.5,32.5 0 0 1 78.1,33.8" stroke="#0d9488"/>
-                  <path d="M78.1,33.8 A32.5,32.5 0 0 1 78.1,66.3" stroke="#115e59"/>
+                <!-- gradient arc, same ten shades as the LED bar:
+                     light mint when fresh -> yellow -> light
+                     orange -> orange -> coral -> deep red only
+                     in the last segment, at Day 28. Pale
+                     underneath, each
+                     segment lights at full color as sourness
+                     reaches it, in step with the LED bar. -->
+                <g fill="none" stroke-width="5.6" opacity=".32">
+                  <path d="M21.9,66.3 A32.5,32.5 0 0 1 17.7,53.4" stroke="#8fe9b8"/>
+                  <path d="M17.7,53.4 A32.5,32.5 0 0 1 19.1,40" stroke="#a9e26e"/>
+                  <path d="M19.1,40 A32.5,32.5 0 0 1 25.9,28.3" stroke="#cfe65c"/>
+                  <path d="M25.9,28.3 A32.5,32.5 0 0 1 36.8,20.3" stroke="#f6da4f"/>
+                  <path d="M36.8,20.3 A32.5,32.5 0 0 1 50,17.5" stroke="#fac04a"/>
+                  <path d="M50,17.5 A32.5,32.5 0 0 1 63.2,20.3" stroke="#faa94e"/>
+                  <path d="M63.2,20.3 A32.5,32.5 0 0 1 74.2,28.3" stroke="#f5822a"/>
+                  <path d="M74.2,28.3 A32.5,32.5 0 0 1 80.9,40" stroke="#ee6a18"/>
+                  <path d="M80.9,40 A32.5,32.5 0 0 1 82.3,53.4" stroke="#f65a41"/>
+                  <path d="M82.3,53.4 A32.5,32.5 0 0 1 78.1,66.3" stroke="#c01607"/>
                 </g>
-                <!-- live progress arc, driven by the slider -->
-                <path id="sourArc" d="M21.9,66.3 A32.5,32.5 0 1 1 78.1,66.3" fill="none"
-                      stroke="#e63312" stroke-width="2.4" stroke-linecap="round"
-                      stroke-dasharray="0 999" filter="url(#zoneGlow)" opacity=".95"/>
+                <g id="sourZoneLit" fill="none" stroke-width="5.6" filter="url(#zoneGlow)">
+                  <path d="M21.9,66.3 A32.5,32.5 0 0 1 17.7,53.4" stroke="#8fe9b8"/>
+                  <path d="M17.7,53.4 A32.5,32.5 0 0 1 19.1,40" stroke="#a9e26e"/>
+                  <path d="M19.1,40 A32.5,32.5 0 0 1 25.9,28.3" stroke="#cfe65c"/>
+                  <path d="M25.9,28.3 A32.5,32.5 0 0 1 36.8,20.3" stroke="#f6da4f"/>
+                  <path d="M36.8,20.3 A32.5,32.5 0 0 1 50,17.5" stroke="#fac04a"/>
+                  <path d="M50,17.5 A32.5,32.5 0 0 1 63.2,20.3" stroke="#faa94e"/>
+                  <path d="M63.2,20.3 A32.5,32.5 0 0 1 74.2,28.3" stroke="#f5822a"/>
+                  <path d="M74.2,28.3 A32.5,32.5 0 0 1 80.9,40" stroke="#ee6a18"/>
+                  <path d="M80.9,40 A32.5,32.5 0 0 1 82.3,53.4" stroke="#f65a41"/>
+                  <path d="M82.3,53.4 A32.5,32.5 0 0 1 78.1,66.3" stroke="#c01607"/>
+                </g>
                 <g id="sourTicks" stroke="#17365d" stroke-linecap="round"></g>
                 <g font-family="IBM Plex Mono,monospace" font-weight="700" font-size="6.4" fill="#17365d" text-anchor="middle">
                   <text x="27.5" y="65.2">0</text><text x="27.5" y="39.2">25</text>
@@ -922,13 +972,13 @@
                 <!-- elegant needle with luminous stripe + counterweight -->
                 <g id="sourNeedle" style="transform:rotate(-120deg)">
                   <polygon points="50,15.5 52.1,52 47.9,52" fill="url(#needleGrad)"/>
-                  <polygon points="50,15.5 50,52 47.9,52" fill="#7c1406" opacity=".45"/>
-                  <line x1="50" y1="19" x2="50" y2="46" stroke="#ffe0d6" stroke-width="1.1" stroke-linecap="round"/>
-                  <circle cx="50" cy="58.5" r="3.4" fill="#7c1406" stroke="#ffb199" stroke-width=".8"/>
-                  <rect x="48.9" y="50" width="2.2" height="6" fill="#7c1406"/>
+                  <polygon id="needleShade" points="50,15.5 50,52 47.9,52" fill="#37a96c" opacity=".45"/>
+                  <line x1="50" y1="19" x2="50" y2="46" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
+                  <circle id="needleWeight" cx="50" cy="58.5" r="3.4" fill="#37a96c" stroke="#dcfbe8" stroke-width=".8"/>
+                  <rect id="needleTail" x="48.9" y="50" width="2.2" height="6" fill="#37a96c"/>
                 </g>
                 <circle cx="50" cy="50" r="5.8" fill="url(#bezelGrad)" stroke="#41657c" stroke-width="1"/>
-                <circle cx="50" cy="50" r="2.2" fill="#e63312"/>
+                <circle id="needleHub" cx="50" cy="50" r="2.2" fill="#8fe9b8"/>
                 <circle cx="48.4" cy="48.2" r="1.1" fill="rgba(255,255,255,.95)"/>
                 <!-- glass shine -->
                 <ellipse cx="35" cy="27" rx="21" ry="9.5" fill="rgba(255,255,255,.42)" transform="rotate(-30 35 27)"/>
@@ -2012,12 +2062,16 @@
   /* ================= Sour Meter =================
      A laboratory-style estimate from the jar's age only — fresh on
      Day 0, light sour around Day 4, half sour Day 7, fully sour
-     Day 10, deep old-style by 3–4 weeks. The pH readout is the
-     typical range for a salt-brine ferment at that age, marked
-     as an estimate; the taste test is still the real judge. */
+     Day 10, deep old-style by 3–4 weeks. The sour % is scaled to
+     the full 28 days, so it does not finish early: about 45% on
+     Day 10, about 80% on Day 21, and 100% only on Day 28 — the
+     needle reaches the end and all ten segments light only then.
+     The pH readout is the typical range for a salt-brine ferment
+     at that age, marked as an estimate; the taste test is still
+     the real judge. */
   var SOUR_POINTS=[ /* [day, sour fraction 0–1, est. pH] */
-    [0,0,6.0],[1,.06,5.4],[3,.20,4.8],[4,.32,4.4],[7,.55,3.9],
-    [10,.78,3.6],[14,.87,3.45],[21,.95,3.3],[28,1,3.2]];
+    [0,0,6.0],[1,.04,5.4],[3,.12,4.8],[4,.18,4.4],[7,.32,3.9],
+    [10,.45,3.6],[14,.60,3.45],[21,.80,3.3],[28,1,3.2]];
   function sourAt(day){
     var d=Math.max(0,Math.min(28,day));
     for(var i=1;i<SOUR_POINTS.length;i++){
@@ -2052,18 +2106,58 @@
       ticks.appendChild(line);
     }
   }
+  /* The one gradient, shared by the LED bar, the dial arc and
+     the needle: light mint when fresh, through green, yellow and
+     light orange, then orange and coral, with deep red only in
+     the last segment at Day 28. Segment i lights in
+     SOUR_COLORS[i] — its color is its position, so the bar reads
+     mint on the left and deep red on the right when fully sour. */
+  var SOUR_COLORS=["#8fe9b8","#a9e26e","#cfe65c","#f6da4f","#fac04a",
+                   "#faa94e","#f5822a","#ee6a18","#f65a41","#c01607"];
+  function hexRgb(hex){
+    return [parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)];
+  }
+  function rgbCss(rgb){ return "rgb("+rgb.map(Math.round).join(",")+")"; }
+  /* smooth color at sour fraction f, interpolated along the gradient */
+  function sourColorAt(f){
+    var x=Math.max(0,Math.min(1,f))*(SOUR_COLORS.length-1),
+        i=Math.min(SOUR_COLORS.length-2,Math.floor(x)), t=x-i,
+        a=hexRgb(SOUR_COLORS[i]), b=hexRgb(SOUR_COLORS[i+1]);
+    return a.map(function(v,k){ return v+(b[k]-v)*t; });
+  }
   function updateSour(day){
     var s=sourAt(day), stage=L[lang].sourStages[sourStageIdx(day)];
     $("sourStage").textContent=stage;
     $("sourPh").textContent="~pH "+s.ph.toFixed(1);
-    $("sourPct").textContent=Math.round(s.f*100)+"%";
+    /* 100% is Day 28 only — never round up to it early */
+    $("sourPct").textContent=(s.f>=1 ? 100 : Math.min(99,Math.round(s.f*100)))+"%";
     $("sourNeedle").style.transform="rotate("+(-120+s.f*240).toFixed(1)+"deg)";
-    $("sourArc").setAttribute("stroke-dasharray",(s.f*136.1).toFixed(1)+" 999");
-    var lit=Math.round(s.f*10);
+    /* segment thresholds spread across the whole scale, so the
+       tenth (deep red) segment lights only at 100%, Day 28 */
+    var lit=(s.f<=0 ? 0 : Math.min(10,1+Math.floor(s.f*9)));
     var segEls=$("sourSegs").children;
+    var arcEls=$("sourZoneLit").children;
     for(var i=0;i<segEls.length;i++){
-      segEls[i].className=(i<lit ? "on"+(i>=8?" hot":"") : "");
+      segEls[i].className=(i<lit ? "on" : "");
+      arcEls[i].setAttribute("class",(i<lit ? "on" : ""));
     }
+    /* needle, hub, title LED and % take on the gradient color
+       the needle is pointing at right now */
+    var rgb=sourColorAt(s.f),
+        dark=rgb.map(function(v){ return v*.55; }),
+        light=rgb.map(function(v){ return v+(255-v)*.55; });
+    $("needleStopDark").setAttribute("stop-color",rgbCss(dark));
+    $("needleStopMid").setAttribute("stop-color",rgbCss(rgb));
+    $("needleStopLight").setAttribute("stop-color",rgbCss(light));
+    $("needleShade").setAttribute("fill",rgbCss(dark));
+    $("needleWeight").setAttribute("fill",rgbCss(dark));
+    $("needleWeight").setAttribute("stroke",rgbCss(light));
+    $("needleTail").setAttribute("fill",rgbCss(dark));
+    $("needleHub").setAttribute("fill",rgbCss(rgb));
+    var led=$("sourLed");
+    led.style.background=rgbCss(rgb);
+    led.style.boxShadow="0 0 0 3px rgba("+rgb.map(Math.round).join(",")+",.25)";
+    $("sourPct").style.color=rgbCss(dark);
     $("sourMeter").setAttribute("aria-label",
       T("sourAria",{stage:stage,ph:s.ph.toFixed(1)}));
   }
