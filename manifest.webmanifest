@@ -1,0 +1,25 @@
+{
+  "name": "Pickle Timer",
+  "short_name": "Pickle Timer",
+  "description": "A pickle jar timer for home pickling, tracking jars by day with sour stages.",
+  "id": ".",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#e9f6ec",
+  "theme_color": "#e9f6ec",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
