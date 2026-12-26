@@ -718,7 +718,12 @@
     .lang-bar{margin-bottom:5px;padding:3px}
     .lang-btn{min-height:40px}
     .top-bar{margin:0 auto 5px;gap:6px}
+    /* Four languages now share the bar: slightly smaller words,
+       and the sound button keeps just its speaker picture (its
+       label stays as the accessible name) so Español fits. */
+    .lang-btn{font-size:.95rem;padding:8px 2px}
     .sound-btn{min-height:44px;padding:6px 12px;font-size:.95rem;gap:5px}
+    #soundLabel{display:none}
     .sound-btn svg{width:19px;height:19px;flex-basis:19px}
     h1{font-size:1.38rem}
     .sub{display:none}
@@ -787,10 +792,11 @@
 <body>
 <div class="wrap">
   <div class="top-bar">
-    <nav class="lang-bar" aria-label="Language / Dil / שפה">
+    <nav class="lang-bar" aria-label="Language / Dil / שפה / Idioma">
       <button class="lang-btn" type="button" data-lang="en">EN</button>
       <button class="lang-btn" type="button" data-lang="tr">Türkçe</button>
       <button class="lang-btn" type="button" data-lang="he">עברית</button>
+      <button class="lang-btn" type="button" data-lang="es">Español</button>
     </nav>
     <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><g class="waves" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9.5c1.2 1.4 1.2 3.6 0 5"/><path d="M18.6 7c2.2 2.7 2.2 7.3 0 10"/></g></svg>
@@ -1588,10 +1594,10 @@
   "use strict";
   var DAY = 86400000;
 
-  /* ================= i18n: EN / Türkçe / עברית ================= */
+  /* ================= i18n: EN / Türkçe / עברית / Español ================= */
   var lang = "en";
-  try{ var savedLang = localStorage.getItem("pickle-timer-lang"); if(savedLang==="tr"||savedLang==="he"||savedLang==="en") lang = savedLang; }catch(e){}
-  var LOCALES = {en:"en-US", tr:"tr-TR", he:"he-IL"};
+  try{ var savedLang = localStorage.getItem("pickle-timer-lang"); if(savedLang==="tr"||savedLang==="he"||savedLang==="es"||savedLang==="en") lang = savedLang; }catch(e){}
+  var LOCALES = {en:"en-US", tr:"tr-TR", he:"he-IL", es:"es-US"};
 
   var L = {
   en:{
@@ -1919,6 +1925,126 @@
       "<b>מזלג נקי, אף פעם לא אצבעות.</b> בכל טעימה מזלג נקי — זה שומר על הצנצנת בריאה.",
       "<b>כשהטעם נכון, למקרר.</b> הקור מאט את זה מאוד ושומר על הפריכות.",
       "<b>עובש שעיר, ריר ורוד או ריח רקוב</b> — אל תטעמו.<span class=\"warn-why\"><b>למה זה קורה:</b> הירקות צפים מעל מי המלח, הצנצנת או האצבעות לא היו נקיות, או שאין מספיק מלח.</span><span class=\"warn-why\"><b>שימו לב:</b> שמרו הכול מתחת למי המלח עם המשקולת, התחילו עם צנצנת נקייה, טעמו במזלג נקי — אף פעם לא באצבעות — והשתמשו בכמות המלח הנכונה. אחרת זה מה שעלול לקרות — זרקו את הצנצנת הזו והתחילו מחדש.</span>"]
+  },
+  es:{
+    title:"Temporizador de encurtidos", day:"Día", dayUpper:"DÍA", jar:"Frasco",
+    mainTitle:'¿Cuándo está listo <span class="accent">para probar?</span>',
+    sub:"Empieza un frasco y mira cómo burbujea la válvula de aire. Después de 4–5 días, ábrelo y prueba una muestra: ¿está listo? A veces sí, a veces todavía no — toca tu respuesta y se guarda en el frasco.",
+    previewLabel:"Desliza para ver cómo cambia",
+    previewNote:"Turşu de verdad adentro — la salmuera se enturbia, los colores se vuelven verde oliva y la válvula burbujea.",
+    sourTitle:"MEDIDOR DE ACIDEZ", sourLab:"Laboratorio de fermentación · PT-28", sourEst:"ESTIMADO",
+    sourIndexLabel:"Índice de acidez",
+    sourNote:"Desliza para ver — es una estimación por día; el sabor decide.",
+    sourStages:["Fresco","Ácido ligero","Medio ácido","Totalmente ácido","Profundo, estilo antiguo"],
+    sourAria:"Medidor de acidez: {stage}, pH estimado {ph}",
+    backToday:"Volver a hoy",
+    marks:["<b>Día 0</b> inicio","<b>Día 3–4</b> ácido ligero","<b>Día 4–7</b> medio ácido","<b>Día 7–10</b> totalmente ácido"],
+    startNow:"Empezar un frasco ahora", toggleEarlier:"Empecé antes", earlierLabel:"¿Cuándo entró este frasco?", setEarlier:"Guardar este frasco",
+    addJar:"+ Otro frasco", removeJar:"Quitar este frasco", clearAll:"Borrar todos los frascos", clearAgain:"Toca otra vez para borrar todos los frascos y las pruebas",
+    tasteDaysH:"Días de prueba", tasteDaysSub:"A temperatura ambiente, pepinillos bajo la salmuera. Cocina más cálida = un poco más rápido.",
+    saltH:"Salmuera de sal, sin adivinar", saltSub:"Sirve cualquier tamaño de frasco — toca − o +, desliza, o toca las tazas y míralas verterse. El clásico 3.5% es el punto perfecto para los pepinillos.", waterLabel:"Agua",
+    strength:["Ligera · 3%","Clásica · 3.5%","Fuerte · 5%"],
+    recipesH:"Recetas de encurtidos que vale la pena hacer", recipesSub:"Toca una receta para abrirla — solo una queda abierta a la vez. Todo con salmuera de sal, sin vinagre. Prueba siempre con un tenedor limpio — nunca metas los dedos en el frasco.",
+    tipsH:"Buenas señales y señales de alto",
+    jarGuideH:"¿Qué frasco debo usar?", jarGuideSub:"Tres tamaños, tres opciones fáciles — pequeño, mediano o grande. Todos necesitan una salida para el gas y un peso encima.",
+    jarOptions:[
+      {badge:"El más fácil ★",h:"Pequeño · 1 litro — frasco de fermentación listo",p:"Tapa con válvula de aire + peso de vidrio incluidos. Perfecto para el primer frasco — solo agrega las verduras y la salmuera. La válvula deja salir el gas y no deja entrar el aire."},
+      {badge:"Fácil de encontrar",h:"Mediano · 1.5–2 litros — frasco mason de boca ancha",p:"La boca ancha facilita llenarlo y limpiarlo. Pon un peso encima y deja la tapa un poco floja para que escape el gas — o ábrela un poco cada día."},
+      {badge:"Ya lo tienes en casa",h:"Grande · 1 galón (unos 3.8 litros) — cualquier frasco de vidrio limpio",p:"Para una tanda grande familiar. Usa un frasco limpio que ya tengas, con un peso pequeño — o una bolsa con cierre llena de agua — encima, y la tapa un poco floja para que escape el gas."}],
+    jarLblAirlock1:"válvula", jarLblGasOut:"gas sale ↑", jarLblWeight:"peso vidrio", jarLblWeightShort:"peso",
+    jarLblLoose1:"tapa floja", jarLblBag1:"peso /", jarLblBag2:"bolsa agua",
+    jarSearchLabel:"Qué buscar:",
+    jarSearchText:"“frasco de fermentación con válvula de aire y peso de vidrio”",
+    jarWhere:"Busca una boca ancha, una tapa que deje salir el gas y un peso que quepa dentro del frasco.",
+    jarSize:"¿Primer frasco? Empieza pequeño — 1 litro basta y sobra para aprender.",
+    footerNote:"¡Buen provecho! — y guarda un poco de turşu suyu para ti.", credit:"Hecho por Yasef ❤️",
+    weight:"PESO", airlock:"válvula", pop:"¡POP!", fridge:"AL REFRI ✓", wait2:"2 DÍAS MÁS",
+    stickerReady:"✓ LISTO", stickerNotYet:"TODAVÍA NO", tabReady:"✓ Listo", tabNotYet:"Todavía no",
+    captionStart:"Toca el botón — la tapa salta y una muestra sube en un tenedor limpio.",
+    openBtn:"Abrir y probar una muestra", openAgain:"Abrir y probar otra vez",
+    tasteLocked:"Muy pronto: prueba en {dur}",
+    captionLocked:"<span class=\"line\"><b>Muy pronto para probar</b></span><span class=\"line\">Día de prueba: {date}</span><span class=\"line\">Desliza bajo el frasco para ver</span>",
+    yesBtn:"¡Sí! ✓<small>Está listo</small>", notYetBtn:"Todavía no<small>Dale más tiempo</small>",
+    captionPop:"<b>¡Pop!</b> Tapa y válvula fuera…",
+    captionWeight:"Peso levantado — todo estaba bajo la salmuera. <b>Entra el tenedor limpio…</b>",
+    captionSample:"Aquí viene tu muestra, goteando salmuera…",
+    captionTaste:"<b>¡Pruébala!</b> ¿Está listo?",
+    captionYes:"<b>¡Sí — está listo!</b> Tapa puesta, va al refrigerador. ❄",
+    captionNotYet:"<b>Todavía no.</b> La muestra vuelve, peso encima, tapa cerrada — espera 2 días más.",
+    captionReadyDone:"<b>Listo ✓</b> — en el refrigerador, quedándose justo ahí. ¡Disfruta un poco de turşu suyu!",
+    captionClosedDone:"<b>Cerrado otra vez.</b> Próxima prueba en 2 días — tenedor limpio listo.",
+    statusEarly:"El día de la muestra es el <b>Día 4–5</b> — en <b>{dur}</b> ({date}). El frasco se queda cerrado hasta entonces; el deslizador bajo el frasco solo muestra cómo cambiará.",
+    statusSampleTime:"<b>Es hora de la muestra.</b> Abre el frasco y prueba una muestra — tenedor limpio, un bocado: ¿listo, o todavía no?",
+    statusPast:"Este frasco ya pasó el Día 5. Cuando lo abras y pruebes una muestra, toca tu respuesta — se guarda en este frasco.",
+    resultYes:'<span class="big">¡Sí — está listo! ✓</span>Pasa el frasco al refrigerador para mantenerlo justo ahí, y disfrútalo. Y un vasito de turşu suyu — ese es el premio de quien prueba.',
+    resultNotYet:'<span class="big">Todavía no — ciérralo otra vez.</span>Peso de vuelta encima, todo bajo la salmuera, tapa puesta. Espera <b>2 días más</b> y prueba otra vez el <b>{date}</b> — tenedor limpio, nunca los dedos.',
+    histYes:"✓ Sí — listo", histNotYet:"Todavía no — esperar 2 días",
+    nextPreview:"Estás viendo el <span>Día {d}</span> — desliza de vuelta o toca “Volver a hoy”.",
+    nextNext:"Siguiente: <span>{what}</span> — en {dur} ({date})",
+    nextDone:"Este frasco terminó de fermentar — <span>al refrigerador</span> y disfrútalo primero.",
+    startedHint:"{jar} empezó el {when}. Se guarda en este aparato hasta que lo borres.",
+    reminderBtnText:"Agregar prueba al calendario",
+    waterOut:"{l} L · {c} tazas", saltGrams:"{g} g de sal",
+    saltSpoons:"unas {t} cucharada{s} de sal de mesa, disuelta en el agua",
+    durNow:"ahora", durDay:"día", durDays:"días", durHr:"h", durMin:"min",
+    ariaStage:"Tu frasco de encurtidos", ariaTabs:"Tus frascos", ariaPreview:"Ver el día del encurtido", ariaWater:"Litros de agua",
+    cupOne:"taza", cupMany:"tazas", ariaLess:"Menos agua", ariaMore:"Más agua", ariaCups:"Tazas de agua", ariaCup:"{n} tazas de agua",
+    guideH:"Hazlo paso a paso", guideSub:"Toca Siguiente y mira — como una peliculita. Diez pasos fáciles.",
+    guideBack:"← Atrás", guideNext:"Siguiente →", guideRestart:"Empezar otra vez ↺", guidePlay:"Reproducir los pasos", guidePause:"Pausa", guideDay:"DÍA 4", soundOn:"Sonido", soundOff:"Silencio",
+    guideSteps:[
+      {t:"1 · Lava las verduras",d:"Enjuaga bien los pepinillos y las verduras. Corta el extremo de la flor de cada pepinillo."},
+      {t:"2 · Todas las verduras entran",d:"Acomoda los pepinillos y todas las verduras en el frasco, de pie y bien apretados, para que nada flote."},
+      {t:"3 · Luego las especias",d:"El ajo, el eneldo, las semillas de mostaza y los granos de pimienta van encima de las verduras."},
+      {t:"4 · Mezcla el agua con sal",d:"Usa la calculadora de arriba — el tamaño exacto de tu frasco, en litros o tazas. El clásico 3.5% de sal, disuelto en el agua."},
+      {t:"5 · Vierte la salmuera encima",d:"Vierte despacio, taza por taza — glug, glug, glug — hasta que todo quede cubierto."},
+      {t:"6 · Peso encima",d:"Pon el peso encima para que todo se quede bajo la salmuera. Nada asomando."},
+      {t:"7 · Cierra con la válvula",d:"Llena la válvula con agua hasta su línea y cierra bien la tapa."},
+      {t:"8 · Espera y mira las burbujas",d:"A temperatura ambiente. Burbujas en la válvula significan que está funcionando. Primera prueba el día 4–5."},
+      {t:"9 · Prueba con un tenedor limpio",d:"Día 4: abre el frasco, levanta una muestra con un tenedor limpio — nunca con los dedos. ¿Listo, o todavía no?"},
+      {t:"10 · Al refrigerador",d:"Cuando sepa bien, mételo al refrigerador para mantener lo crujiente. ¡Y guarda un poco de turşu suyu para ti!"}],
+    stages:[
+      {until:1,name:"Fresco y salado",sub:"FRESCO",desc:"Acaba de entrar. La sal está sacando agua de los pepinillos y las bacterias buenas están despertando. Peso encima, válvula llena — ahora déjalo reposar."},
+      {until:3,name:"Despertando",sub:"BURBUJAS",desc:"Las burbujas deben empezar a moverse en la válvula y la salmuera puede enturbiarse un poco. Eso es la fermentación empezando — muy buena señal."},
+      {until:4,name:"Ácido ligero — primera prueba",sub:"PRUÉBALO",desc:"Prueba uno con un tenedor limpio. Ligeramente ácido, todavía crujiente, todavía brillante. Si ese es tu sabor, ya puede ir al refrigerador."},
+      {until:7,name:"Medio ácido",sub:"MEDIO ÁCIDO",desc:"Cada día más ácido, el color se vuelve verde oliva, todavía crujiente. Prueba con un tenedor limpio — mételo al refrigerador en el momento en que sepa justo como te gusta."},
+      {until:10,name:"Totalmente ácido",sub:"MUY ÁCIDO",desc:"Fuerte y totalmente ácido hasta el centro. La mayoría de los frascos están listos aquí — al refrigerador para mantener lo crujiente."},
+      {until:21,name:"Profundo, estilo antiguo en camino",sub:"ANTIGUO",desc:"Ya pasó lo totalmente ácido y se está volviendo profundo, como el turşu de estilo antiguo. Más suave, más fuerte, salmuera maravillosa. Sigue probando con un tenedor limpio."},
+      {until:28,name:"Profundo, estilo antiguo",sub:"ANTIGUO",desc:"Tres a cuatro semanas: profundo, oscuro, de verdadero estilo antiguo. Este es el frasco para un vasito de turşu suyu. Mételo al refrigerador cuando te encante."},
+      {until:999,name:"Muy profundo — hora del refrigerador",sub:"AL REFRI",desc:"Este frasco llegó tan lejos como debe llevarlo la temperatura ambiente. Pásalo al refrigerador y cómetelo primero."}],
+    milestones:[
+      {day:0,what:"El frasco entra",note:"Peso encima, válvula llena"},
+      {day:4,what:"Hora de la muestra — abre el frasco",note:"Día 4–5, prueba una muestra: ¿está listo?"},
+      {day:5,what:"Medio ácido",note:"Día 4–7, ácido y crujiente — o espera 2 días más"},
+      {day:7,what:"Totalmente ácido",note:"Unos 7–10 días; al refrigerador cuando te encante"},
+      {day:21,what:"Profundo, estilo antiguo",note:"3–4 semanas para el sabor profundo"}],
+    recipes:[
+      {h:"Pepinillos clásicos en salmuera de sal",tag:"Ácido ligero día 3–4 · medio ácido día 4–7",need:"Necesitas",stepsH:"Pasos simples",
+       items:["Pepinillos pequeños y firmes, suficientes para llenar bien apretado tu frasco","1 litro de agua + 35 g de sal (la calculadora de arriba sirve para cualquier tamaño)","4–5 dientes de ajo, un puñado de eneldo","1 cucharadita de semillas de mostaza, unos granos de pimienta negra","Opcional: 1 chile pequeño, una hoja de parra o de roble para lo crujiente"],
+       steps:["Lava bien los pepinillos; corta el extremo de la flor. Si se sienten blandos, remójalos en agua fría 1 hora.","Disuelve la sal en el agua. Pon el ajo, el eneldo y las especias en el frasco.","Acomoda los pepinillos bien apretados, de pie si puedes.","Vierte la salmuera hasta que todo quede cubierto. Pon el peso encima para que nada flote.","Tapa con la válvula, llénala con agua hasta su línea y déjalo a temperatura ambiente.","Prueba con un tenedor limpio el día 3–4. Cuando sepa bien, pasa el frasco al refrigerador."]},
+      {h:"Turşu mixto turco",tag:"Totalmente ácido 7–10 días · profundo estilo antiguo 3–4 semanas",need:"Necesitas",stepsH:"Pasos simples",
+       items:["Verduras mixtas: pepinillos, zanahorias, coliflor, ejotes, repollo, tomates verdes — lo que esté firme y fresco","1 litro de agua + 40 g de sal, un poco más fuerte para verduras mixtas","6 dientes de ajo, 1 chile si te gusta el picante","Un puñado de perejil y eneldo, unos garbanzos (a la antigua, para lo crujiente)"],
+       steps:["Lava y corta las verduras en trozos de un bocado; deja enteros los pepinillos pequeños.","Acomoda en capas las verduras, el ajo, las hierbas y los garbanzos en el frasco, apretando al llenar.","Disuelve la sal en el agua, vierte hasta cubrir y pon el peso encima.","Válvula puesta, a temperatura ambiente. Burbujas en la válvula significan que está funcionando.","Prueba con un tenedor limpio alrededor del día 7. Para un turşu profundo de estilo antiguo, déjalo 3–4 semanas y luego al refrigerador.","Guarda la salmuera — un vasito de turşu suyu es la mejor parte."]},
+      {h:"Turşu de repollo",tag:"Ácido 7–10 días · profundo 2–3 semanas",need:"Necesitas",stepsH:"Pasos simples",
+       items:["1 repollo pequeño y firme (unos 1 kg), cortado en cuñas","1 litro de agua + 40 g de sal","6 dientes de ajo, 1 chile pequeño si te gusta el picante","Un puñado de perejil, unos garbanzos (a la antigua)"],
+       steps:["Lava el repollo y córtalo en cuñas, dejando un pedazo del centro en cada una para que las hojas se mantengan juntas.","Acomoda en capas las cuñas, el ajo, el perejil y los garbanzos en el frasco, apretando al llenar.","Disuelve la sal en el agua, vierte hasta cubrir y pon el peso encima — al repollo le encanta flotar.","Válvula puesta, a temperatura ambiente. Burbujas en la válvula significan que está funcionando.","Prueba con un tenedor limpio el día 7. Ácido a los 7–10 días, más profundo a las 2–3 semanas — luego al refrigerador."]},
+      {h:"Turşu de zanahoria",tag:"Crujiente 5–7 días · totalmente ácido 7–10 días",need:"Necesitas",stepsH:"Pasos simples",
+       items:["Zanahorias firmes, peladas — suficientes para llenar bien apretado tu frasco","1 litro de agua + 35 g de sal","4–5 dientes de ajo, un puñado de eneldo o perejil","1 cucharadita de semillas de mostaza, unos granos de pimienta, 1 chile si te gusta"],
+       steps:["Pela las zanahorias y córtalas en palitos del largo de tu frasco, o en monedas gruesas.","Acomódalas bien apretadas, de pie si puedes, con el ajo, las hierbas y las especias entre ellas.","Disuelve la sal en el agua, vierte hasta cubrir y pon el peso encima.","Válvula puesta, a temperatura ambiente.","Prueba con un tenedor limpio el día 5. Crujiente y ácido a los 5–7 días, totalmente ácido a los 7–10 — luego al refrigerador."]},
+      {h:"Turşu de tomate verde",tag:"Firme y ácido 10–14 días",need:"Necesitas",stepsH:"Pasos simples",
+       items:["Tomates verdes firmes — suficientes para llenar bien apretado tu frasco","1 litro de agua + 40 g de sal","6 dientes de ajo, un puñado de perejil y eneldo","1 chile si te gusta el picante, unos garbanzos (a la antigua)"],
+       steps:["Lava los tomates. Corta los grandes en mitades o cuartos, deja enteros los pequeños y pincha la piel unas veces con un tenedor limpio para que entre la salmuera.","Acomódalos bien apretados con el ajo, las hierbas y los garbanzos entre ellos.","Disuelve la sal en el agua, vierte hasta cubrir y pon el peso encima.","Válvula puesta, a temperatura ambiente. Los tomates verdes son lentos — dales tiempo.","Prueba con un tenedor limpio el día 10. Firme y ácido a los 10–14 días — al refrigerador cuando sepa bien."]},
+      {h:"Turşu de pimientos",tag:"Fresco 5–7 días · totalmente ácido 7–10 días",need:"Necesitas",stepsH:"Pasos simples",
+       items:["Pimientos largos dulces o picantes — suficientes para llenar bien apretado tu frasco","1 litro de agua + 35 g de sal","5 dientes de ajo, un puñado de perejil","Unos garbanzos (a la antigua), una zanahoria en palitos para el color si te gusta"],
+       steps:["Lava los pimientos, recorta un poco los tallos y haz un corte a lo largo en cada pimiento para que entre la salmuera. Guantes si son picantes.","Acomódalos bien apretados con el ajo, el perejil y los garbanzos entre ellos.","Disuelve la sal en el agua, vierte hasta cubrir y pon el peso encima — los pimientos de verdad quieren flotar.","Válvula puesta, a temperatura ambiente.","Prueba con un tenedor limpio el día 5. Fresco a los 5–7 días, totalmente ácido a los 7–10 — luego al refrigerador."]},
+      {h:"Turşu de coliflor",tag:"Crujiente y ácido 7–10 días",need:"Necesitas",stepsH:"Pasos simples",
+       items:["1 coliflor mediana, cortada en floretes","1 litro de agua + 40 g de sal","6 dientes de ajo, 1 zanahoria en rodajas para el color si te gusta","Un puñado de perejil o eneldo, 1 chile si te gusta el picante"],
+       steps:["Lava bien los floretes, remójalos en agua fría 15 minutos y escúrrelos.","Acomódalos bien apretados con el ajo, las hierbas y la zanahoria entre ellos — los floretes atrapan aire, así que aprieta al llenar.","Disuelve la sal en el agua, vierte hasta cubrir y pon el peso encima.","Válvula puesta, a temperatura ambiente. Burbujas en la válvula significan que está funcionando.","Prueba con un tenedor limpio el día 7. Crujiente y ácido a los 7–10 días — luego al refrigerador."]}],
+    tips:[
+      "<b>Salmuera turbia y burbujas</b> — son las bacterias buenas trabajando. Exactamente lo que quieres.",
+      "<b>Mantén los pepinillos bajo la salmuera</b> con el peso. Todo lo que asome puede echarse a perder.",
+      "<b>Tenedor limpio, nunca los dedos.</b> En cada prueba, un tenedor limpio — mantiene sano el frasco.",
+      "<b>Cuando sepa bien, al refrigerador.</b> El frío lo frena muchísimo y mantiene lo crujiente.",
+      "<b>Moho peludo, baba rosada o un olor podrido</b> — no lo pruebes.<span class=\"warn-why\"><b>Por qué pasa esto:</b> las verduras flotan sobre la salmuera, el frasco o los dedos no estaban limpios, o no hay suficiente sal.</span><span class=\"warn-why\"><b>Pon atención:</b> mantén todo bajo la salmuera con el peso, empieza con un frasco limpio, prueba con un tenedor limpio — nunca con los dedos — y usa la cantidad correcta de sal. Si no, esto es lo que puede pasar — tira ese frasco y empieza de nuevo.</span>"]
   }};
 
   function T(key, params){
